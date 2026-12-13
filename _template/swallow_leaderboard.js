@@ -89,6 +89,16 @@ var swallow_leaderboard_tasks = function(queries) {
   return tasks;
 };
 
+// Reserve the chart height on its container element. Older ApexCharts set
+// min-height on the container by itself, but newer versions do not, which
+// lets the next card overlap the bottom of the chart (e.g., x-axis labels).
+var swallow_leaderboard_fit_container = function(element, height) {
+  const el = document.getElementById(element);
+  if (el) {
+    el.style.minHeight = parseInt(height) + "px";
+  }
+};
+
 var swallow_leaderboard_chart_bar = function(element, config) {
   var onclick = function(chartContext, options) {
     config.sort = (config.sort + 1) % config.tasks.length;
@@ -144,6 +154,7 @@ var swallow_leaderboard_chart_bar = function(element, config) {
     const horizontal = (window.outerWidth < window.outerHeight);
     const height = horizontal ? Math.max(480, labels.length * 16 + 64) : 480;
     const padding = horizontal ? {} : { left: 48, right: 48, top: 0, bottom: pb };
+    swallow_leaderboard_fit_container(element, height);
     return {
       chart: {
         type: "bar",
@@ -258,6 +269,7 @@ var swallow_leaderboard_chart_radar = function(element, config) {
       });
     }
 
+    swallow_leaderboard_fit_container(element, config.height);
     return {
       chart: {
         type: "radar",
@@ -384,6 +396,7 @@ var swallow_leaderboard_chart_scatter = function(element, config) {
     const xaxis = build_axis(xcat, xname);
     const yaxis = build_axis(ycat, yname);
 
+    swallow_leaderboard_fit_container(element, 480);
     return {
       chart: {
         type: "scatter",

@@ -9,3 +9,13 @@ th.sort-desc::after {
 .markdown>table thead th, .table thead th {
   text-transform: unset;
 }
+
+/*
+ * Chart containers. Do not use Tabler's .chart-lg here: it fixes the height
+ * at 15rem, and the bottom of a taller ApexCharts chart (e.g., x-axis labels
+ * of the bar chart) gets hidden under the next card. The container height is
+ * set from the chart height in swallow_leaderboard.js instead.
+ */
+.swallow-chart {
+  position: relative;
+}
