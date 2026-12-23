@@ -73,14 +73,16 @@ if __name__ == '__main__':
         add_taskdict(taskspec_pre)
         taskspec_post = load_yaml('_data/task_post.yml', lang)
         add_taskdict(taskspec_post)
+        taskspec_agent = load_yaml('_data/task_agent.yml', lang)
+        add_taskdict(taskspec_agent)
 
         ui = load_yaml('_data/ui.yml', lang)
-        ui = apply_wildcard(ui, taskspec_pre | taskspec_post)
+        ui = apply_wildcard(ui, taskspec_pre | taskspec_post | taskspec_agent)
 
         ##########
         # For pre-trained models.
         ##########
-        pre_models = {m['id']: m for m in models if not m['is_post']}
+        pre_models = {m['id']: m for m in models if 'pre' in m['type']}
 
         # Javascript Library.
         jspath = f'swallow_leaderboard_pre_{lang}.js'
@@ -93,7 +95,7 @@ if __name__ == '__main__':
             ui=ui,
             jspath=jspath,
             lang=lang,
-            is_post=False,
+            type='pre',
             select='__ALL__',
         )
         generate(env, 'page-bar.html', f'index-pre.{lang}.html', args)
@@ -108,7 +110,7 @@ if __name__ == '__main__':
         ##########
         # For post-trained models.
         ##########
-        post_models = {m['id']: m for m in models if m['is_post']}
+        post_models = {m['id']: m for m in models if 'post' in m['type']}
 
         # Javascript Library.
         jspath = f'swallow_leaderboard_post_{lang}.js'
@@ -121,7 +123,7 @@ if __name__ == '__main__':
             ui=ui,
             jspath=jspath,
             lang=lang,
-            is_post=True,
+            type='post',
             select='__ALL__',
         )
 
@@ -135,13 +137,43 @@ if __name__ == '__main__':
             args['description'] = f'{model["name"]} の性能を棒グラフやレーダーチャートでチェック' if lang == 'ja' else f'Check the performance of {model["name"]} with bar and radar charts'
             generate(env, 'page-radar.html', f'{uri}.{lang}.html', args)
 
+        ##########
+        # For agent models.
+        ##########
+        agent_models = {m['id']: m for m in models if 'agent' in m['type']}
+
+        # Javascript Library.
+        jspath = f'swallow_leaderboard_agent_{lang}.js'
+        generate(env, 'swallow_leaderboard.js', jspath, dict(models=agent_models, tasks=taskspec_agent, lang=lang))
+
+        # Top page.
+        args = dict(
+            models=agent_models,
+            taskspec=taskspec_agent,
+            ui=ui,
+            jspath=jspath,
+            lang=lang,
+            type='agent',
+            select='__ALL__',
+        )
+
+        generate(env, 'page-bar.html', f'index-agent.{lang}.html', args)
+        generate(env, 'page-scatter.html', f'scatter-agent.{lang}.html', args)
+        args['select'] = ''
+        generate(env, 'page-radar.html', f'task-agent.{lang}.html', args)
+        for name, model in agent_models.items():
+            uri = model['id'].replace('/', '_')
+            args['select'] = model['id']
+            args['description'] = f'{model["name"]} の性能を棒グラフやレーダーチャートでチェック' if lang == 'ja' else f'Check the performance of {model["name"]} with bar and radar charts'
+            generate(env, 'page-radar.html', f'{uri}.{lang}.html', args)
+
         # About page.
         about = load_yaml('_data/about.yml', lang)
         about['issues']['content'] = md.render(about['issues']['content'])
         args = dict(
             about=about,
             models={m['id']: m for m in models},
-            taskspec=taskspec_pre | taskspec_post,
+            taskspec=taskspec_pre | taskspec_post | taskspec_agent,
             ui=ui,
             lang=lang,
             description=about['description'],

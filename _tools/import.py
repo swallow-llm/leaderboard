@@ -92,6 +92,10 @@ excludes_reasoning = set([
     ('openai/gpt-5.1-2025-11-13', 'on (high)'),     # Failed on LCB.
 ])
 
+excludes_agent = set([
+    'vllm/google/gemma-4-12B-it',
+])
+
 renames = {
     'tokyotech-llm/Llama3-8b-exp6-LR2.5E-5-MINLR2.5E-6-WD0.1-iter0012500': 'tokyotech-llm/Llama-3-Swallow-8B-v0.1',
     'tokyotech-llm/Llama-3.1-8B-LR2.5e-5-MINLR2.5E-6-WD0.1-iter0027500': 'tokyotech-llm/Llama-3.1-Swallow-8B-v0.1',
@@ -126,6 +130,8 @@ renames = {
     'tokyotech-llm/GPT-OSS-Swallow-20B-v0.1-Instruct-exp1-RL_iter_0000800': 'tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1',
     'tokyotech-llm/GPT-OSS-Swallow-120B-v0.1-Instruct-exp1-LR-1.0E-5-iter0017373': 'tokyotech-llm/GPT-OSS-Swallow-120B-SFT-v0.1',
     'tokyotech-llm/GPT-OSS-Swallow-120B-v0.1-Instruct-exp1-RL_iter_0000652': 'tokyotech-llm/GPT-OSS-Swallow-120B-RL-v0.1',
+    'tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2-iter0000680': 'tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2',
+    'tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2.1': 'tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2',
 }
 
 def read_float(x):
@@ -143,13 +149,20 @@ def read_float(x):
         return 0
 
 def read_model_id(x):
+    x = x.replace('vllm/', '')
+    x = x.replace('openrouter/', '')
     return renames.get(x, x)
 
 def read_base(x):
     return x.replace('非公開', '(private)')
 
 def read_reasoning(x):
-    return x.replace('非対応', 'N/A')
+    if x == '非対応':
+        return 'N/A'
+    m = re.match(r'on \(([^)]+)\)', x)
+    if m:
+        return m.group(1)
+    return x
 
 def get_sortkey(model):
     name = model['name']
@@ -170,7 +183,7 @@ def get_url(inst):
     else:
         return 'https://huggingface.co/' + inst['id']
 
-def read_data(fi, F, T, is_post=False, includes=None, excludes=None, excludes_reasoning=None, num_skips=2):
+def read_data(fi, F, T, category, includes=None, excludes=None, excludes_reasoning=None, num_skips=2):
     # Open the CSV file.
     reader = csv.reader(fi)
     
@@ -222,7 +235,10 @@ def read_data(fi, F, T, is_post=False, includes=None, excludes=None, excludes_re
             else:
                 inst[f] = func(row[i]) if i != -1 else func
         inst['id'] = inst['model_id']
-        inst['is_post'] = is_post
+        if 'type' not in inst:
+            inst['type'] = [category]
+        else:
+            inst['type'].append(category)
         inst['sortkey'] = get_sortkey(inst)
         inst['url'] = get_url(inst)
         inst['results'] = results
@@ -259,7 +275,7 @@ if __name__ == '__main__':
             ('base', 'base', read_base),
         ]
         with open('Swallow実験結果 - (Llama-3.x,Gemma-2,3)-Swallow-base-v0.x.csv') as fi:
-            data += read_data(fi, F, T, False, includes_pre, num_skips=2)
+            data += read_data(fi, F, T, 'pre', includes_pre, num_skips=2)
 
     # Read evaluation results of post-trained models.
     with open('../_data/task_post.yml') as fi:
@@ -275,14 +291,35 @@ if __name__ == '__main__':
             ('reasoning', 'reasoning mode', read_reasoning),
         ]
         with open('Swallow実験結果 - Swallow-LB-v2-202603-.csv') as fi:
-            data += read_data(fi, F, T, True, None, excludes_post, excludes_reasoning, num_skips=5)
+            lines = []
+            for line in fi:
+                if line.startswith('# ここから'):
+                    break
+                lines.append(line)
+            data += read_data(lines, F, T, "post", None, excludes_post, excludes_reasoning, num_skips=5)
+
+    # Read evaluation results of post-trained models.
+    with open('../_data/task_agent.yml') as fi:
+        T = yaml.safe_load(fi)
+        F = [
+            ('model_id', 'id', read_model_id),
+            ('name', 'eval. metric names →', str),
+            ('date', 'date', str),
+            ('params', 'params', read_float),
+            ('active_params', 'active_params', read_float),
+            ('family', 'family', str),
+            ('reasoning', 'reasoning', read_reasoning),
+        ]
+        with open('Swallow実験結果 - Swallow-Agentic-LB-202611-.csv') as fi:
+            data += read_data(fi, F, T, "agent", None, excludes_agent, num_skips=5)
 
     # Rename id and name if multiple configurations exist for the same model.
     C = collections.Counter(d['id'] for d in data)
     for d in data:
         if 1 < C[d['id']]:
-            d['id'] += f' [{d["reasoning"]}]'.replace(' ', '_')
-            d['name'] += f' [{d["reasoning"]}]'
+            print('Mutiple models with reasoning configurations?', d['id'], file=sys.stderr)
+            d['id'] += f' [{d.get("reasoning", "")}]'.replace(' ', '_')
+            d['name'] += f' [{d.get("reasoning", "")}]'
 
     # Sort models.
     data.sort(key=operator.itemgetter('sortkey', 'params'))

@@ -1,0 +1,244 @@
+# Task definition of LLM agents in Swallow LLM Leaderboard
+# Copyright (c) 2025-2026 Swallow LLM team
+# This file is distributed under Creative Commons Attribution 4.0 (CC-BY 4.0) License
+
+ja_agent:
+  for: ['agent']
+  title:
+    ja: エージェント（日本語）
+    en: Agents (Japanese)
+  description:
+    ja: 日本語のベンチマークデータでエージェント対応のモデルの能力を測定します。評価スコアは0 (最低) から1 (最高) までの範囲の値をとります。
+    en: This benchmark evaluates agentic LLMs on Japanese benchmark datasets. The evaluation scores range from 0 (lowest) to 1 (highest).
+  tasks:
+    - name: avg
+      field: japanese_average
+      collective: true
+      title:
+        ja: 平均
+        en: Average
+      short:
+        ja: 日本語平均
+        en: Ja avg
+      description:
+        ja: エージェントモデルの日本語タスクの平均スコア
+        en: Average score of Japanese datasets for agentic models
+      category:
+        ja: 平均
+        en: Average
+      metric:
+        ja: 平均
+        en: Average
+    - name: J-tau
+      field: inspect_swallow/j_tau/overall/pass_hat_1
+      title:
+        ja: 自動応答 (J-tau)
+        en: Conversation (J-tau)
+      short: J-tau
+      description:
+        ja: 日本語自動応答
+        en: Japanese conversation
+      version: v1.0
+      category:
+        ja: 自動応答
+        en: Conversation
+      metric:
+        ja: ""
+        en: ""
+      input:
+        ja: ""
+        en: ""
+      format:
+        ja: ""
+        en: ""
+      link:
+        href: https://arxiv.org/abs/2610.19638
+        author:
+          ja: Yano et al.
+          en: Yano et al.
+        year: 2026
+    - name: SimpleQAja
+      field: inspect_swallow/japanese_simpleqa/default/f-score
+      title:
+        ja: 日本語SimpleQA
+        en: Japanese SimpleQA
+      short: SimpleQA (Ja)
+      description:
+        ja: 事実に基づく日本語質問応答
+        en: Fact-based Japanese question answering
+      category:
+        ja: 日本語質問応答
+        en: Japanese Question Answering
+      metric:
+        ja: ""
+        en: ""
+      input:
+        ja: ""
+        en: ""
+      link:
+        href:
+          ja: https://ipsj.ixsq.nii.ac.jp/records/2006071
+          en: https://ipsj.ixsq.nii.ac.jp/records/2006071
+        author:
+          ja: 三上ら
+          en: Mikami et al.
+        year:
+          ja: 2026
+          en: 2026
+
+en_agent:
+  for: ['agent']
+  title:
+    ja: エージェント（英語）
+    en: Agents (English)
+  description:
+    ja: 英語のベンチマークデータでエージェント対応のモデルの能力を測定します。評価スコアは0 (最低) から1 (最高) までの範囲の値をとります。
+    en: This benchmark evaluates agentic LLMs on English benchmark datasets. The evaluation scores range from 0 (lowest) to 1 (highest).
+  tasks:
+    - name: avg
+      field: english_average
+      collective: true
+      title:
+        ja: 平均
+        en: Average
+      short:
+        ja: 英語平均
+        en: En Avg
+      description:
+        ja: エージェントモデル向けの英語タスクの平均スコア
+        en: Average score of English datasets for agentic models
+      category:
+        ja: 平均
+        en: Average
+      metric:
+        ja: 平均
+        en: Average
+    - name: SimpleQA
+      field: inspect_swallow/simpleqa_verified/default/f-score
+      title:
+        ja: SimpleQA (verified)
+        en: SimpleQA (verified)
+      short: SimpleQA
+      description:
+        ja: 事実に基づく英語質問応答
+        en: Fact-based English question answering
+      category:
+        ja: 事実に基づく質問応答
+        en: Fact-based question answering
+      metric:
+        ja: ""
+        en: ""
+      input:
+        ja: ""
+        en: ""
+      format:
+        ja: ""
+        en: ""
+      link:
+        href: https://arxiv.org/abs/2411.04368
+        author: wei et al.
+        year: 2024
+    - name: BFCLv3
+      field: inspect_evals/bfcl/overall/accuracy
+      title: BFCL v3
+      short: BFCL v3
+      description:
+        ja: ツール利用
+        en: Tool use
+      category:
+        ja: ツール利用
+        en: Tool use
+      metric:
+        ja: ""
+        en: ""
+      input:
+        ja: ""
+        en: ""
+      format:
+        ja: ""
+        en: ""
+      link:
+        href: https://openreview.net/forum?id=2GmDdhBdDk
+        author: Patil et al.
+        year: 2025
+    - name: τ^2-Bench
+      field: inspect_swallow/tau2/overall/pass_hat_1
+      title:
+        ja: 自動応答 (τ^2)
+        en: Conversation (τ^2)
+      short:
+        ja: τ^2
+        en: τ^2
+      description:
+        ja: 英語自動応答
+        en: English conversation
+      category:
+        ja: 自動応答
+        en: Conversation
+      metric:
+        ja: ""
+        en: ""
+      input:
+        ja: ""
+        en: ""
+      format:
+        ja: ""
+        en: ""
+      link:
+        href: https://openreview.net/forum?id=OC2z7iSQKa
+        author: Barres et al.
+        year: 2026
+    - name: SWE-Bench Pro
+      field: inspect_swallow/cais_swebenchpro/pass_at_1
+      title:
+        ja: ソフトウェア (SWE-Bench Pro)
+        en: Software (SWE-Bench Pro)
+      short:
+        ja: SWE-Bench Pro
+        en: SWE-Bench Pro
+      description:
+        ja: ソフトウェアエンジニアリング
+        en: Software engineering
+      category:
+        ja: ソフトウェア
+        en: Software
+      metric:
+        ja: ""
+        en: ""
+      input:
+        ja: ""
+        en: ""
+      format:
+        ja: ""
+        en: ""
+      link:
+        href: https://openreview.net/forum?id=VTF8yNQM66
+        author: Jimenez et al.
+        year: 2024
+    - name: BrowseComp
+      field: inspect_swallow/browse_comp/accuracy
+      title:
+        ja: ブラウザ (BrowseComp)
+        en: Browsing (BrowseComp)
+      short:
+        ja: BrowseComp
+        en: BrowseComp
+      description:
+        ja: ブラウザの操作
+        en: Browsing
+      category:
+        ja: ブラウザ
+        en: Browsing
+      metric:
+        ja: ""
+        en: ""
+      input:
+        ja: ""
+        en: ""
+      format:
+        ja: ""
+        en: ""
+      link:
+        href: https://arxiv.org/abs/2504.12516
+        author: Wei et al.
+        year: 2025

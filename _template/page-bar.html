@@ -1,7 +1,7 @@
 {% extends "site.html" %}
 
 {% block content_title %}
-<h2 id="title" class="page-title">{% if is_post %}{{ ui.post_title }}{% else %}{{ ui.pre_title }}{% endif %}</h2>
+<h2 id="title" class="page-title">{% if type == 'post' %}{{ ui.post_title }}{% elif type == 'agent' %}{{ ui.agent_title }}{% else %}{{ ui.pre_title }}{% endif %}</h2>
 {% endblock %}
 
 {% block content %}
@@ -9,8 +9,12 @@
 
   <!-- Bar chart -->
   <div class="col-12">
-    {% if is_post %}
+    {% if type == 'post' %}
       {% with _id="bar", _tasks='[["ja_post", "avg"], ["en_post", "avg"], ["ja_mtb", "avg"], ["en_mtb", "avg"]]', _sort="0", _pb=72, _show_category="True" %}
+        {% include "bar.html" %}
+      {% endwith %}
+    {% elif type == 'agent' %}
+      {% with _id="bar", _tasks='[["ja_agent", "avg"], ["en_agent", "avg"]]', _sort="0", _pb=72, _show_category="True" %}
         {% include "bar.html" %}
       {% endwith %}
     {% else %}
@@ -21,8 +25,12 @@
   </div>
 
   <div class="col-12">
-    {% if is_post %}
+    {% if type == 'post' %}
     {% with _tabs=ui.post, _select_all=True %}
+    {% include "table.html" %}
+    {% endwith %}
+    {% elif type == 'agent' %}
+    {% with _tabs=ui.agent, _select_all=True %}
     {% include "table.html" %}
     {% endwith %}
     {% else %}
@@ -30,6 +38,7 @@
     {% include "table.html" %}
     {% endwith %}
     {% endif %}
+  </div>
 </div>
 
 </div>

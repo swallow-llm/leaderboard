@@ -3,14 +3,14 @@
 {% block content_title %}
 {% if select == "__ALL__" or select == "" %}
 <h2 id="title" class="page-title">
-{% if is_post %}{{ ui.post_title }}{% else %}{{ ui.pre_title }}{% endif %}
+{% if type == 'post' %}{{ ui.post_title }}{% else %}{{ ui.pre_title }}{% endif %}
 </h2>
 {% else %}
 {% set model = models[select] %}
 <h2 id="title" class="page-title">
 {{ model.name }}
 </h2>
-<div class="text-secondary mt-1"><a href="{{ model.url }}"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-external-link"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6" /><path d="M11 13l9 -9" /><path d="M15 4h5v5" /></svg></a> {% if 0 < model.params %}{{ model.params }}B{% if model.params != model.active_params %} ({{ model.active_params }}B {{ ui.active_param }}){% endif %}{% else %}{{ ui.unknown_size }}{% endif %} ({{ ui.release_date }}: {{ model.date }}) {% if model.is_post %}({{ ui.model.reasoning }}: {{ model.reasoning }}){% endif %}</div>
+<div class="text-secondary mt-1"><a href="{{ model.url }}"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-external-link"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6" /><path d="M11 13l9 -9" /><path d="M15 4h5v5" /></svg></a> {% if 0 < model.params %}{{ model.params }}B{% if model.params != model.active_params %} ({{ model.active_params }}B {{ ui.active_param }}){% endif %}{% else %}{{ ui.unknown_size }}{% endif %} ({{ ui.release_date }}: {{ model.date }}) {% if model.type == 'post' %}({{ ui.model.reasoning }}: {{ model.reasoning }}){% endif %}</div>
 {% endif %}
 {% endblock %}
 
@@ -18,7 +18,7 @@
 <div class="row row-deck row-cards">
 
   <!-- Radar chart -->
-  {% if is_post %}
+  {% if type == 'post' %}
     <div class="col-sm-8 col-lg-8">
     {% with _id="bar_ja_post", _title=taskspec.ja_post.title, _tasks='[["ja_post", "+"], ["ja_post", "avg"]]', _groupby="task", _pb=32 %}
       {% include "bar.html" %}
@@ -39,6 +39,17 @@
       {% include "radar.html" %}
     {% endwith %}
     </div>
+  {% elif type == 'agent' %}
+    <div class="col-sm-6 col-lg-6">
+    {% with _id="bar_ja_agent", _title=taskspec.ja_agent.title, _tasks='[["ja_agent", "+"], ["ja_agent", "avg"]]', _groupby="task", _pb=32 %}
+      {% include "bar.html" %}
+    {% endwith %}
+    </div>
+    <div class="col-sm-6 col-lg-6">
+    {% with _id="bar_en_agent", _title=taskspec.en_agent.title, _tasks='[["en_agent", "+"], ["en_agent", "avg"]]', _groupby="task", _pb=32 %}
+      {% include "bar.html" %}
+    {% endwith %}
+    </div>
   {% else %}
     <div class="col-sm-6 col-lg-6">
     {% with _id="bar_ja_pre", _title=taskspec.ja_pre.title, _tasks='[["ja_pre", "+"], ["ja_pre", "avg"]]', _groupby="task" %}
@@ -53,12 +64,16 @@
   {% endif %}
 
   <div class="col-12">
-    {% if is_post %}
+    {% if type == 'post' %}
     {% with _tabs=ui.post %}
     {% include "table.html" %}
     {% endwith %}
+    {% elif type == 'agent' %}
+    {% with _tabs=ui.agent %}
+    {% include "table.html" %}
+    {% endwith %}
     {% else %}
-    {% with _tabs=ui.pre %}
+    {% with _tabs=ui.pre %} 
     {% include "table.html" %}
     {% endwith %}
     {% endif %}

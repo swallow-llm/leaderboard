@@ -114,6 +114,14 @@ nav:
       en: Overall
     svg: <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-chart-bar-popular"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" /><path d="M9 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" /><path d="M15 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" /><path d="M4 20h14" /></svg>
     children:
+      - name: bar-agent
+        path: bar-agent
+        title:
+          ja: エージェント
+          en: Agents
+        svg: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-robot-ai"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12.682 12h-4.682c-1.105 0 -2 -.895 -2 -2v-4c0 -1.105 .895 -2 2 -2h8c1.105 0 2 .895 2 2v4c0 .456 -.153 .877 -.41 1.213" /><path d="M12 2v2" /><path d="M9 12v9" /><path d="M5 16l4 -2" /><path d="M9 18h1" /><path d="M10 8v.01" /><path d="M14 8v.01" /><path d="M14 21v-4a2 2 0 1 1 4 0v4" /><path d="M14 19h4" /><path d="M21 15v6" /></svg>
+        path: index-agent
+      - break: true
       - name: bar-post
         title:
           ja: 事後学習モデル
@@ -230,6 +238,14 @@ nav:
       en: Tasks
     svg: <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-chart-radar"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 3l9.5 7l-3.5 11h-12l-3.5 -11z" /><path d="M12 7.5l5.5 4l-2.5 5.5h-6.5l-2 -5.5z" /><path d="M2.5 10l9.5 3l9.5 -3" /><path d="M12 3v10l6 8" /><path d="M6 21l6 -8" /></svg>
     children:
+#      - name: task-agent
+#        path: task-agent
+#        title:
+#          ja: エージェント
+#          en: Agents
+#        svg: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-robot-ai"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12.682 12h-4.682c-1.105 0 -2 -.895 -2 -2v-4c0 -1.105 .895 -2 2 -2h8c1.105 0 2 .895 2 2v4c0 .456 -.153 .877 -.41 1.213" /><path d="M12 2v2" /><path d="M9 12v9" /><path d="M5 16l4 -2" /><path d="M9 18h1" /><path d="M10 8v.01" /><path d="M14 8v.01" /><path d="M14 21v-4a2 2 0 1 1 4 0v4" /><path d="M14 19h4" /><path d="M21 15v6" /></svg>
+#        path: index-agent
+#      - break: true
       - name: task-post
         title:
           ja: 事後学習モデル
@@ -293,13 +309,19 @@ nav:
       en: Scatter
     svg: <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-chart-scatter"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 3v18h18" /><path d="M8 15.015v.015" /><path d="M16 16.015v.015" /><path d="M8 7.03v.015" /><path d="M12 11.03v.015" /><path d="M19 11.03v.015" /></svg>
     children:
+      - name: scatter-agent
+        path: scatter-agent
+        title:
+          ja: エージェント
+          en: Agents
+        svg: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-robot-ai"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12.682 12h-4.682c-1.105 0 -2 -.895 -2 -2v-4c0 -1.105 .895 -2 2 -2h8c1.105 0 2 .895 2 2v4c0 .456 -.153 .877 -.41 1.213" /><path d="M12 2v2" /><path d="M9 12v9" /><path d="M5 16l4 -2" /><path d="M9 18h1" /><path d="M10 8v.01" /><path d="M14 8v.01" /><path d="M14 21v-4a2 2 0 1 1 4 0v4" /><path d="M14 19h4" /><path d="M21 15v6" /></svg>
+        path: scatter-agent
       - name: scatter-post
         title:
           ja: 事後学習モデル
           en: Post-trained models
         svg: <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-message-chatbot"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12z" /><path d="M9.5 9h.01" /><path d="M14.5 9h.01" /><path d="M9.5 13a3.5 3.5 0 0 0 5 0" /></svg>
         path: scatter-post
-      - break: true
       - name: scatter-pre
         path: scatter-pre
         title:
@@ -404,6 +426,10 @@ post_title:
   ja: 事後学習済みモデル
   en: Post-trained models
 
+agent_title:
+  ja: エージェントモデル
+  en: Agent models
+
 pre:
   - name: ja_pre
     title:
@@ -458,3 +484,19 @@ post:
     columns:
       - ['en_mtb', 'avg']
       - ['en_mtb', '*']
+
+agent:
+  - name: ja_agent
+    title:
+      ja: 日本語タスク
+      en: Japanese tasks
+    columns:
+      - ['ja_agent', 'avg']
+      - ['ja_agent', '*']
+  - name: en_agent
+    title:
+      ja: 英語タスク
+      en: English tasks
+    columns:
+      - ['en_agent', 'avg']
+      - ['en_agent', '*']

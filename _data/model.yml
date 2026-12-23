@@ -12,7 +12,8 @@
   pre_training: ABEJA-Qwen2.5-32b-Japanese-v0.1
   reasoning: 'on'
   sortkey: abeja qwq reasoning japanese v1.0
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/abeja/ABEJA-QwQ32b-Reasoning-Japanese-v1.0
   results:
     ja_post:
@@ -54,6 +55,54 @@
       roleplay: 0.754
       stem: 0.72
       writing: 0.72
+- id: anthropic/claude-opus-4.5
+  model_id: anthropic/claude-opus-4.5
+  name: Claude Opus 4.5
+  date: ''
+  params: 0
+  active_params: 0
+  family: ''
+  reasoning: high
+  sortkey: claude opus 4.5
+  type:
+  - agent
+  url: https://huggingface.co/anthropic/claude-opus-4.5
+  results:
+    ja_agent:
+      avg: 0.651
+      J-tau: 0.765
+      SimpleQAja: 0.537
+    en_agent:
+      avg: 0.621
+      SimpleQA: 0.485
+      BFCLv3: 0.788
+      τ^2-Bench: 0.874
+      SWE-Bench Pro: 0.535
+      BrowseComp: 0.33
+- id: anthropic/claude-opus-5
+  model_id: anthropic/claude-opus-5
+  name: Claude Opus 5
+  date: ''
+  params: 0
+  active_params: 0
+  family: ''
+  reasoning: high
+  sortkey: claude opus 5
+  type:
+  - agent
+  url: https://huggingface.co/anthropic/claude-opus-5
+  results:
+    ja_agent:
+      avg: 0.727
+      J-tau: 0.869
+      SimpleQAja: 0.586
+    en_agent:
+      avg: 0.76
+      SimpleQA: 0.614
+      BFCLv3: 0.774
+      τ^2-Bench: 0.912
+      SWE-Bench Pro: 0.788
+      BrowseComp: 0.812
 - id: cyberagent/DeepSeek-R1-Distill-Qwen-32B-Japanese
   model_id: cyberagent/DeepSeek-R1-Distill-Qwen-32B-Japanese
   name: DeepSeek-R1-Distill-Qwen-32B-Japanese
@@ -64,7 +113,8 @@
   pre_training: DeepSeek-R1-Distill-Qwen-32B
   reasoning: 'on'
   sortkey: deepseek r1 distill qwen japanese
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/cyberagent/DeepSeek-R1-Distill-Qwen-32B-Japanese
   results:
     ja_post:
@@ -106,6 +156,83 @@
       roleplay: 0.696
       stem: 0.645
       writing: 0.709
+- id: deepseek-ai/DeepSeek-V4-Pro-0813
+  model_id: deepseek-ai/DeepSeek-V4-Pro-0813
+  name: DeepSeek-V4-Pro-0813
+  date: ''
+  params: 0
+  active_params: 0
+  family: ''
+  reasoning: high
+  sortkey: deepseek v4 pro 0813
+  type:
+  - agent
+  url: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813
+  results:
+    ja_agent:
+      avg: 0.712
+      J-tau: 0.874
+      SimpleQAja: 0.55
+    en_agent:
+      avg: 0.721
+      SimpleQA: 0.525
+      BFCLv3: 0.724
+      τ^2-Bench: 0.916
+      SWE-Bench Pro: 0.616
+      BrowseComp: 0.85
+- id: google/diffusiongemma-26B-A4B-it
+  model_id: google/diffusiongemma-26B-A4B-it
+  name: DiffusionGemma 26B-A4B IT
+  date: '2026-06-10'
+  params: 26
+  active_params: 4
+  family: Gemma 4
+  pre_training: (private)
+  reasoning: 'on'
+  sortkey: diffusiongemma a
+  type:
+  - post
+  url: https://huggingface.co/google/diffusiongemma-26B-A4B-it
+  results:
+    ja_post:
+      avg: 0.601
+      JamC-QA: 0.593
+      WMT20enja: 0.264
+      WMT20jaen: 0.249
+      MIFEvalJa: 0.845
+      MMLU-ProX: 0.78
+      GPQA: 0.67
+      PolyMathJaHT: 0.492
+      JHumanEval: 0.918
+    en_post:
+      avg: 0.772
+      HellaSwag: 0.896
+      MIFEvalJa: 0.648
+      MMLU-Pro: 0.807
+      GPQA: 0.697
+      MATH500: 0.966
+      AIME: 0.746
+      LCB: 0.641
+    ja_mtb:
+      avg: 0.757
+      coding: 0.819
+      extraction: 0.733
+      humanities: 0.692
+      math: 0.958
+      reasoning: 0.772
+      roleplay: 0.693
+      stem: 0.723
+      writing: 0.662
+    en_mtb:
+      avg: 0.817
+      coding: 0.781
+      extraction: 0.827
+      humanities: 0.76
+      math: 0.992
+      reasoning: 0.879
+      roleplay: 0.801
+      stem: 0.76
+      writing: 0.736
 - id: elyza/ELYZA-Shortcut-1.0-Qwen-32B
   model_id: elyza/ELYZA-Shortcut-1.0-Qwen-32B
   name: ELYZA-Shortcut-1.0-Qwen-32B
@@ -116,7 +243,8 @@
   pre_training: Qwen2.5-32B-Instruct
   reasoning: N/A
   sortkey: elyza shortcut 1.0 qwen
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/elyza/ELYZA-Shortcut-1.0-Qwen-32B
   results:
     ja_post:
@@ -168,7 +296,8 @@
   pre_training: Qwen2.5-32B-Instruct
   reasoning: 'on'
   sortkey: elyza thinking 1.0 qwen
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/elyza/ELYZA-Thinking-1.0-Qwen-32B
   results:
     ja_post:
@@ -219,7 +348,8 @@
   family: Falcon3
   base: Falcon3-3B-Base
   sortkey: falcon3
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/tiiuae/Falcon3-1B-Base
   results:
     ja_pre:
@@ -255,7 +385,8 @@
   family: Falcon3
   base: Falcon3-7B-Base
   sortkey: falcon3
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/tiiuae/Falcon3-3B-Base
   results:
     ja_pre:
@@ -291,7 +422,8 @@
   family: Falcon3
   base: －
   sortkey: falcon3
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/tiiuae/Falcon3-7B-Base
   results:
     ja_pre:
@@ -327,7 +459,8 @@
   family: Falcon3
   base: Falcon3-7B-Base
   sortkey: falcon3
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/tiiuae/Falcon3-10B-Base
   results:
     ja_pre:
@@ -363,7 +496,8 @@
   family: Gemma 2
   base: －
   sortkey: gemma 2
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/google/gemma-2-2b
   results:
     ja_pre:
@@ -399,7 +533,8 @@
   family: Gemma 2
   base: －
   sortkey: gemma 2
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/google/gemma-2-9b
   results:
     ja_pre:
@@ -435,7 +570,8 @@
   family: Gemma 2
   base: －
   sortkey: gemma 2
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/google/gemma-2-27b
   results:
     ja_pre:
@@ -471,7 +607,8 @@
   family: Gemma 2
   base: －
   sortkey: gemma 2 llama swallow
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/tokyotech-llm/Gemma-2-Llama-Swallow-2b-pt-v0.1
   results:
     ja_pre:
@@ -507,7 +644,8 @@
   family: Gemma 2
   base: Gemma 2 9B
   sortkey: gemma 2 llama swallow
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/tokyotech-llm/Gemma-2-Llama-Swallow-9b-pt-v0.1
   results:
     ja_pre:
@@ -543,7 +681,8 @@
   family: Gemma 2
   base: Gemma 2 27B
   sortkey: gemma 2 llama swallow
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/tokyotech-llm/Gemma-2-Llama-Swallow-27b-pt-v0.1
   results:
     ja_pre:
@@ -579,7 +718,8 @@
   family: Gemma 3
   base: －
   sortkey: gemma 3
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/google/gemma-3-1b-pt
   results:
     ja_pre:
@@ -616,7 +756,8 @@
   pre_training: Gemma 3 1B
   reasoning: N/A
   sortkey: gemma 3
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/google/gemma-3-1b-it
   results:
     ja_post:
@@ -667,7 +808,8 @@
   family: Gemma 3
   base: －
   sortkey: gemma 3
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/google/gemma-3-4b-pt
   results:
     ja_pre:
@@ -704,7 +846,8 @@
   pre_training: Gemma 3 4B
   reasoning: N/A
   sortkey: gemma 3
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/google/gemma-3-4b-it
   results:
     ja_post:
@@ -755,7 +898,8 @@
   family: Gemma 3
   base: －
   sortkey: gemma 3
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/google/gemma-3-12b-pt
   results:
     ja_pre:
@@ -792,7 +936,8 @@
   pre_training: Gemma 3 12B
   reasoning: N/A
   sortkey: gemma 3
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/google/gemma-3-12b-it
   results:
     ja_post:
@@ -843,7 +988,8 @@
   family: Gemma 3
   base: －
   sortkey: gemma 3
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/google/gemma-3-27b-pt
   results:
     ja_pre:
@@ -880,7 +1026,8 @@
   pre_training: Gemma 3 27B
   reasoning: N/A
   sortkey: gemma 3
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/google/gemma-3-27b-it
   results:
     ja_post:
@@ -922,9 +1069,110 @@
       roleplay: 0.78
       stem: 0.726
       writing: 0.745
-- id: google/gemma-4-31B-it
+- id: google/gemma-4-12B-it
+  model_id: google/gemma-4-12B-it
+  name: Gemma 4 12B IT
+  date: ''
+  params: 0
+  active_params: 0
+  family: ''
+  reasoning: 'on'
+  sortkey: gemma 4
+  type:
+  - agent
+  url: https://huggingface.co/google/gemma-4-12B-it
+  results:
+    ja_agent:
+      avg: 0.361
+      J-tau: 0.651
+      SimpleQAja: 0.071
+    en_agent:
+      avg: 0
+      SimpleQA: 0.058
+      BFCLv3: 0.731
+      τ^2-Bench: 0.624
+      SWE-Bench Pro: 0.178
+      BrowseComp: 0
+- id: google/gemma-4-31B-it_[on]
   model_id: google/gemma-4-31B-it
-  name: Gemma 4 31B IT
+  name: Gemma 4 31B IT [on]
+  date: ''
+  params: 0
+  active_params: 0
+  family: ''
+  reasoning: 'on'
+  sortkey: gemma 4
+  type:
+  - agent
+  url: https://huggingface.co/google/gemma-4-31B-it
+  results:
+    ja_agent:
+      avg: 0.464
+      J-tau: 0.761
+      SimpleQAja: 0.167
+    en_agent:
+      avg: 0.471
+      SimpleQA: 0.099
+      BFCLv3: 0.772
+      τ^2-Bench: 0.657
+      SWE-Bench Pro: 0.393
+      BrowseComp: 0.457
+- id: google/gemma-4-12b-it
+  model_id: google/gemma-4-12b-it
+  name: Gemma 4 12B IT
+  date: '2026-06-03'
+  params: 12
+  active_params: 12
+  family: Gemma 4
+  pre_training: Gemma 4 12B
+  reasoning: 'on'
+  sortkey: gemma 4
+  type:
+  - post
+  url: https://huggingface.co/google/gemma-4-12b-it
+  results:
+    ja_post:
+      avg: 0.586
+      JamC-QA: 0.525
+      WMT20enja: 0.275
+      WMT20jaen: 0.259
+      MIFEvalJa: 0.836
+      MMLU-ProX: 0.753
+      GPQA: 0.667
+      PolyMathJaHT: 0.44
+      JHumanEval: 0.931
+    en_post:
+      avg: 0.776
+      HellaSwag: 0.881
+      MIFEvalJa: 0.637
+      MMLU-Pro: 0.781
+      GPQA: 0.706
+      MATH500: 0.98
+      AIME: 0.75
+      LCB: 0.694
+    ja_mtb:
+      avg: 0.799
+      coding: 0.823
+      extraction: 0.761
+      humanities: 0.756
+      math: 0.984
+      reasoning: 0.841
+      roleplay: 0.732
+      stem: 0.765
+      writing: 0.727
+    en_mtb:
+      avg: 0.817
+      coding: 0.806
+      extraction: 0.815
+      humanities: 0.803
+      math: 0.987
+      reasoning: 0.823
+      roleplay: 0.816
+      stem: 0.735
+      writing: 0.752
+- id: google/gemma-4-31B-it_[on]
+  model_id: google/gemma-4-31B-it
+  name: Gemma 4 31B IT [on]
   date: '2026-04-02'
   params: 33
   active_params: 33
@@ -932,7 +1180,8 @@
   pre_training: Gemma 4 31B
   reasoning: 'on'
   sortkey: gemma 4
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/google/gemma-4-31B-it
   results:
     ja_post:
@@ -984,7 +1233,8 @@
   pre_training: Gemma 4 26B-A4B
   reasoning: 'on'
   sortkey: gemma 4 a
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/google/gemma-4-26B-A4B-it
   results:
     ja_post:
@@ -1036,7 +1286,8 @@
   pre_training: Gemma 4 E2B
   reasoning: 'on'
   sortkey: gemma 4 e
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/google/gemma-4-E2B-it
   results:
     ja_post:
@@ -1088,7 +1339,8 @@
   pre_training: Gemma 4 E4B
   reasoning: 'on'
   sortkey: gemma 4 e
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/google/gemma-4-E4B-it
   results:
     ja_post:
@@ -1140,7 +1392,8 @@
   pre_training: (private)
   reasoning: N/A
   sortkey: gpt 4.1 (gpt 4.1 2025 04 14)
-  is_post: true
+  type:
+  - post
   url: https://platform.openai.com/docs/models
   results:
     ja_post:
@@ -1192,7 +1445,8 @@
   pre_training: (private)
   reasoning: N/A
   sortkey: gpt 4o (gpt 4o 2024 08 06)
-  is_post: true
+  type:
+  - post
   url: https://platform.openai.com/docs/models
   results:
     ja_post:
@@ -1242,9 +1496,10 @@
   active_params: 0
   family: GPT-5
   pre_training: (private)
-  reasoning: on (medium)
+  reasoning: medium
   sortkey: gpt 5 (gpt 5 2025 08 07)
-  is_post: true
+  type:
+  - post
   url: https://platform.openai.com/docs/models
   results:
     ja_post:
@@ -1294,9 +1549,10 @@
   active_params: 0
   family: GPT-5
   pre_training: (private)
-  reasoning: on (medium)
+  reasoning: medium
   sortkey: gpt 5 mini (gpt 5 mini 2025 08 07)
-  is_post: true
+  type:
+  - post
   url: https://platform.openai.com/docs/models
   results:
     ja_post:
@@ -1338,6 +1594,30 @@
       roleplay: 0.853
       stem: 0.849
       writing: 0.805
+- id: openai/gpt-5.2-2025-12-11
+  model_id: openai/gpt-5.2-2025-12-11
+  name: GPT-5.2
+  date: ''
+  params: 0
+  active_params: 0
+  family: ''
+  reasoning: high
+  sortkey: gpt 5.2
+  type:
+  - agent
+  url: https://huggingface.co/openai/gpt-5.2-2025-12-11
+  results:
+    ja_agent:
+      avg: 0.645
+      J-tau: 0.836
+      SimpleQAja: 0.455
+    en_agent:
+      avg: 0.631
+      SimpleQA: 0.368
+      BFCLv3: 0.673
+      τ^2-Bench: 0.86
+      SWE-Bench Pro: 0.524
+      BrowseComp: 0.687
 - id: gpt-5.4-2026-03-05
   model_id: gpt-5.4-2026-03-05
   name: GPT-5.4 Thinking (gpt-5.4-2026-03-05)
@@ -1346,9 +1626,10 @@
   active_params: 0
   family: GPT-5.4
   pre_training: (private)
-  reasoning: on (medium)
+  reasoning: medium
   sortkey: gpt 5.4 thinking (gpt 5.4 2026 03 05)
-  is_post: true
+  type:
+  - post
   url: https://platform.openai.com/docs/models
   results:
     ja_post:
@@ -1390,17 +1671,90 @@
       roleplay: 0.868
       stem: 0.833
       writing: 0.809
-- id: openai/gpt-oss-20b
+- id: openai/gpt-6.1-sol
+  model_id: openai/gpt-6.1-sol
+  name: GPT-6.1 Sol
+  date: ''
+  params: 0
+  active_params: 0
+  family: ''
+  reasoning: high
+  sortkey: gpt 6.1 sol
+  type:
+  - agent
+  url: https://huggingface.co/openai/gpt-6.1-sol
+  results:
+    ja_agent:
+      avg: 0.762
+      J-tau: 0.815
+      SimpleQAja: 0.71
+    en_agent:
+      avg: 0.759
+      SimpleQA: 0.758
+      BFCLv3: 0.71
+      τ^2-Bench: 0.836
+      SWE-Bench Pro: 0.596
+      BrowseComp: 0.883
+- id: openai/gpt-oss-20b_[high]
   model_id: openai/gpt-oss-20b
-  name: gpt-oss-20b
+  name: gpt-oss-20b [high]
+  date: ''
+  params: 0
+  active_params: 0
+  family: ''
+  reasoning: high
+  sortkey: gpt oss
+  type:
+  - agent
+  url: https://huggingface.co/openai/gpt-oss-20b
+  results:
+    ja_agent:
+      avg: 0.303
+      J-tau: 0.528
+      SimpleQAja: 0.077
+    en_agent:
+      avg: 0.306
+      SimpleQA: 0.061
+      BFCLv3: 0.548
+      τ^2-Bench: 0.595
+      SWE-Bench Pro: 0.099
+      BrowseComp: 0.24
+- id: openai/gpt-oss-120b_[high]
+  model_id: openai/gpt-oss-120b
+  name: gpt-oss-120b [high]
+  date: ''
+  params: 0
+  active_params: 0
+  family: ''
+  reasoning: high
+  sortkey: gpt oss
+  type:
+  - agent
+  url: https://huggingface.co/openai/gpt-oss-120b
+  results:
+    ja_agent:
+      avg: 0.432
+      J-tau: 0.685
+      SimpleQAja: 0.18
+    en_agent:
+      avg: 0.442
+      SimpleQA: 0.129
+      BFCLv3: 0.605
+      τ^2-Bench: 0.826
+      SWE-Bench Pro: 0.367
+      BrowseComp: 0.313
+- id: openai/gpt-oss-20b_[medium]
+  model_id: openai/gpt-oss-20b
+  name: gpt-oss-20b [medium]
   date: '2025-08-05'
   params: 22
   active_params: 3.6
   family: gpt-oss
   pre_training: (private)
-  reasoning: on (medium)
+  reasoning: medium
   sortkey: gpt oss
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/openai/gpt-oss-20b
   results:
     ja_post:
@@ -1442,17 +1796,18 @@
       roleplay: 0.738
       stem: 0.717
       writing: 0.735
-- id: openai/gpt-oss-120b
+- id: openai/gpt-oss-120b_[medium]
   model_id: openai/gpt-oss-120b
-  name: gpt-oss-120b
+  name: gpt-oss-120b [medium]
   date: '2025-08-05'
   params: 120
   active_params: 5.1
   family: gpt-oss
   pre_training: (private)
-  reasoning: on (medium)
+  reasoning: medium
   sortkey: gpt oss
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/openai/gpt-oss-120b
   results:
     ja_post:
@@ -1504,7 +1859,8 @@
   pre_training: GPT-OSS-Swallow-20B-SFT-v0.1
   reasoning: 'on'
   sortkey: gpt oss swallow rl v0.1
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1
   results:
     ja_post:
@@ -1556,7 +1912,8 @@
   pre_training: GPT-OSS-Swallow-120B-SFT-v0.1
   reasoning: 'on'
   sortkey: gpt oss swallow rl v0.1
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-120B-RL-v0.1
   results:
     ja_post:
@@ -1598,6 +1955,83 @@
       roleplay: 0.766
       stem: 0.754
       writing: 0.763
+- id: tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2_[high]
+  model_id: tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2
+  name: GPT-OSS-Swallow-20B-RL-v0.2 [high]
+  date: ''
+  params: 0
+  active_params: 0
+  family: ''
+  reasoning: high
+  sortkey: gpt oss swallow rl v0.2
+  type:
+  - agent
+  url: https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2
+  results:
+    ja_agent:
+      avg: 0.349
+      J-tau: 0.599
+      SimpleQAja: 0.099
+    en_agent:
+      avg: 0.367
+      SimpleQA: 0.079
+      BFCLv3: 0.563
+      τ^2-Bench: 0.665
+      SWE-Bench Pro: 0.311
+      BrowseComp: 0.27
+- id: tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2_[on]
+  model_id: tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2
+  name: GPT-OSS-Swallow-20B-RL-v0.2 [on]
+  date: '2026-12-18'
+  params: 22
+  active_params: 3.6
+  family: gpt-oss
+  pre_training: GPT-OSS-Swallow-20B-SFT-v0.2.1
+  reasoning: 'on'
+  sortkey: gpt oss swallow rl v0.2
+  type:
+  - post
+  url: https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2
+  results:
+    ja_post:
+      avg: 0.584
+      JamC-QA: 0.535
+      WMT20enja: 0.262
+      WMT20jaen: 0.239
+      MIFEvalJa: 0.761
+      MMLU-ProX: 0.752
+      GPQA: 0.661
+      PolyMathJaHT: 0.552
+      JHumanEval: 0.913
+    en_post:
+      avg: 0.817
+      HellaSwag: 0.874
+      MIFEvalJa: 0.753
+      MMLU-Pro: 0.781
+      GPQA: 0.708
+      MATH500: 0.98
+      AIME: 0.854
+      LCB: 0.765
+    ja_mtb:
+      avg: 0.732
+      coding: 0.835
+      extraction: 0.659
+      humanities: 0.713
+      math: 0.973
+      reasoning: 0.695
+      roleplay: 0.634
+      stem: 0.678
+      writing: 0.672
+    en_mtb:
+      avg: 0.764
+      coding: 0.83
+      extraction: 0.753
+      humanities: 0.709
+      math: 0.966
+      reasoning: 0.748
+      roleplay: 0.71
+      stem: 0.74
+      writing: 0.656
 - id: tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.1
   model_id: tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.1
   name: GPT-OSS-Swallow-20B-SFT-v0.1
@@ -1608,7 +2042,8 @@
   pre_training: GPT-OSS-Swallow-20B-CPT-v0.1
   reasoning: 'on'
   sortkey: gpt oss swallow sft v0.1
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.1
   results:
     ja_post:
@@ -1660,7 +2095,8 @@
   pre_training: GPT-OSS-Swallow-120B-CPT-v0.1
   reasoning: 'on'
   sortkey: gpt oss swallow sft v0.1
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-120B-SFT-v0.1
   results:
     ja_post:
@@ -1702,6 +2138,131 @@
       roleplay: 0.769
       stem: 0.698
       writing: 0.756
+- id: tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2_[high]
+  model_id: tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2
+  name: GPT-OSS-Swallow-20B-SFT-v0.2.1 [high]
+  date: ''
+  params: 0
+  active_params: 0
+  family: ''
+  reasoning: high
+  sortkey: gpt oss swallow sft v0.2.1
+  type:
+  - agent
+  url: https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2
+  results:
+    ja_agent:
+      avg: 0.265
+      J-tau: 0.468
+      SimpleQAja: 0.062
+    en_agent:
+      avg: 0.314
+      SimpleQA: 0.06
+      BFCLv3: 0.575
+      τ^2-Bench: 0.555
+      SWE-Bench Pro: 0.267
+      BrowseComp: 0.257
+- id: tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2_[on]
+  model_id: tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2
+  name: GPT-OSS-Swallow-20B-SFT-v0.2.1 [on]
+  date: '2026-12-18'
+  params: 22
+  active_params: 3.6
+  family: gpt-oss
+  pre_training: GPT-OSS-Swallow-20B-CPT-v0.2
+  reasoning: 'on'
+  sortkey: gpt oss swallow sft v0.2.1
+  type:
+  - post
+  url: https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2
+  results:
+    ja_post:
+      avg: 0.533
+      JamC-QA: 0.5
+      WMT20enja: 0.254
+      WMT20jaen: 0.223
+      MIFEvalJa: 0.717
+      MMLU-ProX: 0.713
+      GPQA: 0.585
+      PolyMathJaHT: 0.376
+      JHumanEval: 0.895
+    en_post:
+      avg: 0.702
+      HellaSwag: 0.838
+      MIFEvalJa: 0.422
+      MMLU-Pro: 0.749
+      GPQA: 0.636
+      MATH500: 0.948
+      AIME: 0.713
+      LCB: 0.61
+    ja_mtb:
+      avg: 0.733
+      coding: 0.796
+      extraction: 0.709
+      humanities: 0.695
+      math: 0.968
+      reasoning: 0.747
+      roleplay: 0.637
+      stem: 0.65
+      writing: 0.666
+    en_mtb:
+      avg: 0.761
+      coding: 0.729
+      extraction: 0.793
+      humanities: 0.702
+      math: 0.974
+      reasoning: 0.79
+      roleplay: 0.735
+      stem: 0.691
+      writing: 0.674
+- id: thinkingmachines/Inkling-Small
+  model_id: thinkingmachines/Inkling-Small
+  name: Inkling-Small
+  date: ''
+  params: 0
+  active_params: 0
+  family: ''
+  reasoning: high
+  sortkey: inkling small
+  type:
+  - agent
+  url: https://huggingface.co/thinkingmachines/Inkling-Small
+  results:
+    ja_agent:
+      avg: 0.546
+      J-tau: 0.799
+      SimpleQAja: 0.292
+    en_agent:
+      avg: 0.538
+      SimpleQA: 0.214
+      BFCLv3: 0.71
+      τ^2-Bench: 0.787
+      SWE-Bench Pro: 0.472
+      BrowseComp: 0.487
+- id: moonshotai/Kimi-K3
+  model_id: moonshotai/Kimi-K3
+  name: Kimi K3
+  date: ''
+  params: 0
+  active_params: 0
+  family: ''
+  reasoning: high
+  sortkey: kimi k3
+  type:
+  - agent
+  url: https://huggingface.co/moonshotai/Kimi-K3
+  results:
+    ja_agent:
+      avg: 0.687
+      J-tau: 0.861
+      SimpleQAja: 0.513
+    en_agent:
+      avg: 0.708
+      SimpleQA: 0.523
+      BFCLv3: 0.722
+      τ^2-Bench: 0.874
+      SWE-Bench Pro: 0.668
+      BrowseComp: 0.813
 - id: meta-llama/Meta-Llama-3.1-8B
   model_id: meta-llama/Meta-Llama-3.1-8B
   name: Llama 3.1 8B
@@ -1711,7 +2272,8 @@
   family: Llama 3.1
   base: －
   sortkey: llama 3.1
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/meta-llama/Meta-Llama-3.1-8B
   results:
     ja_pre:
@@ -1748,7 +2310,8 @@
   pre_training: Llama 3.1 8B
   reasoning: N/A
   sortkey: llama 3.1
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/meta-llama/Meta-Llama-3.1-8B-Instruct
   results:
     ja_post:
@@ -1799,7 +2362,8 @@
   family: Llama 3.1
   base: －
   sortkey: llama 3.1
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/meta-llama/Meta-Llama-3.1-70B
   results:
     ja_pre:
@@ -1836,7 +2400,8 @@
   pre_training: Llama 3.1 8B
   reasoning: 'on'
   sortkey: llama 3.1 nemotron nano v1
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-8B-v1
   results:
     ja_post:
@@ -1887,7 +2452,8 @@
   family: Llama 3.1
   base: Llama 3.1 8B
   sortkey: llama 3.1 swallow v0.5
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/tokyotech-llm/Llama-3.3-Swallow-8B-v0.5
   results:
     ja_pre:
@@ -1924,7 +2490,8 @@
   pre_training: Llama 3.1 Swallow 8B v0.2
   reasoning: N/A
   sortkey: llama 3.1 swallow v0.5
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/tokyotech-llm/Llama-3.1-Swallow-8B-Instruct-v0.5
   results:
     ja_post:
@@ -1975,7 +2542,8 @@
   family: Llama 3.2
   base: －
   sortkey: llama 3.2
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/meta-llama/Llama-3.2-1B
   results:
     ja_pre:
@@ -2011,7 +2579,8 @@
   family: Llama 3.2
   base: －
   sortkey: llama 3.2
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/meta-llama/Llama-3.2-3B
   results:
     ja_pre:
@@ -2048,7 +2617,8 @@
   pre_training: Llama 3.1 70B
   reasoning: N/A
   sortkey: llama 3.3
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct
   results:
     ja_post:
@@ -2099,7 +2669,8 @@
   family: Llama 3.1
   base: Llama 3.3 70B Instruct
   sortkey: llama 3.3 swallow v0.4
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/tokyotech-llm/Llama-3.3-Swallow-70B-v0.4
   results:
     ja_pre:
@@ -2136,7 +2707,8 @@
   pre_training: Llama 3.3 Swallow 70B v0.4
   reasoning: N/A
   sortkey: llama 3.3 swallow v0.4
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/tokyotech-llm/Llama-3.3-Swallow-70B-Instruct-v0.4
   results:
     ja_post:
@@ -2187,7 +2759,8 @@
   family: Llama 4
   base: －
   sortkey: llama 4 scout
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E
   results:
     ja_pre:
@@ -2224,7 +2797,8 @@
   pre_training: Llama 4 Scout
   reasoning: N/A
   sortkey: llama 4 scout
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct
   results:
     ja_post:
@@ -2275,7 +2849,8 @@
   family: llm-jp-3
   base: －
   sortkey: llm jp 3
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/llm-jp/llm-jp-3-1.8b
   results:
     ja_pre:
@@ -2311,7 +2886,8 @@
   family: llm-jp-3
   base: －
   sortkey: llm jp 3
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/llm-jp/llm-jp-3-3.7b
   results:
     ja_pre:
@@ -2347,7 +2923,8 @@
   family: llm-jp-3
   base: －
   sortkey: llm jp 3
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/llm-jp/llm-jp-3-7.2b
   results:
     ja_pre:
@@ -2383,7 +2960,8 @@
   family: llm-jp-3
   base: －
   sortkey: llm jp 3
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/llm-jp/llm-jp-3-13b
   results:
     ja_pre:
@@ -2420,7 +2998,8 @@
   pre_training: llm-jp-3.1-1.8b
   reasoning: N/A
   sortkey: llm jp 3.1 4
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/llm-jp/llm-jp-3.1-1.8b-instruct4
   results:
     ja_post:
@@ -2472,7 +3051,8 @@
   pre_training: llm-jp-3.1-13b
   reasoning: N/A
   sortkey: llm jp 3.1 4
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/llm-jp/llm-jp-3.1-13b-instruct4
   results:
     ja_post:
@@ -2524,7 +3104,8 @@
   pre_training: llm-jp-4-32b-a3b-base
   reasoning: 'on'
   sortkey: llm jp 4 a thinking
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/llm-jp/llm-jp-4-32b-a3b-thinking
   results:
     ja_post:
@@ -2576,7 +3157,8 @@
   pre_training: llm-jp-4-8b-base
   reasoning: 'on'
   sortkey: llm jp 4 thinking
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/llm-jp/llm-jp-4-8b-thinking
   results:
     ja_post:
@@ -2618,9 +3200,322 @@
       roleplay: 0.721
       stem: 0.611
       writing: 0.737
-- id: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
+- id: llm-jp/llm-jp-4-33b-thinking
+  model_id: llm-jp/llm-jp-4-33b-thinking
+  name: llm-jp-4-33b-thinking
+  date: '2026-08-18'
+  params: 33
+  active_params: 33
+  family: llm-jp-4
+  pre_training: llm-jp-4-33b-base
+  reasoning: 'on'
+  sortkey: llm jp 4 thinking
+  type:
+  - post
+  url: https://huggingface.co/llm-jp/llm-jp-4-33b-thinking
+  results:
+    ja_post:
+      avg: 0.499
+      JamC-QA: 0.555
+      WMT20enja: 0.229
+      WMT20jaen: 0.192
+      MIFEvalJa: 0.681
+      MMLU-ProX: 0.706
+      GPQA: 0.567
+      PolyMathJaHT: 0.28
+      JHumanEval: 0.78
+    en_post:
+      avg: 0.639
+      HellaSwag: 0.84
+      MIFEvalJa: 0.526
+      MMLU-Pro: 0.739
+      GPQA: 0.619
+      MATH500: 0.912
+      AIME: 0.596
+      LCB: 0.243
+    ja_mtb:
+      avg: 0.742
+      coding: 0.736
+      extraction: 0.761
+      humanities: 0.654
+      math: 0.985
+      reasoning: 0.739
+      roleplay: 0.716
+      stem: 0.683
+      writing: 0.659
+    en_mtb:
+      avg: 0.769
+      coding: 0.72
+      extraction: 0.796
+      humanities: 0.715
+      math: 0.922
+      reasoning: 0.783
+      roleplay: 0.761
+      stem: 0.715
+      writing: 0.737
+- id: llm-jp/llm-jp-4.1-32b-a3b-thinking
+  model_id: llm-jp/llm-jp-4.1-32b-a3b-thinking
+  name: llm-jp-4.1-32b-a3b-thinking
+  date: '2026-09-28'
+  params: 32
+  active_params: 32
+  family: llm-jp-4
+  pre_training: llm-jp-4-32b-a3b-base
+  reasoning: 'on'
+  sortkey: llm jp 4.1 a thinking
+  type:
+  - post
+  url: https://huggingface.co/llm-jp/llm-jp-4.1-32b-a3b-thinking
+  results:
+    ja_post:
+      avg: 0.517
+      JamC-QA: 0.547
+      WMT20enja: 0.232
+      WMT20jaen: 0.192
+      MIFEvalJa: 0.796
+      MMLU-ProX: 0.693
+      GPQA: 0.525
+      PolyMathJaHT: 0.268
+      JHumanEval: 0.884
+    en_post:
+      avg: 0.626
+      HellaSwag: 0.837
+      MIFEvalJa: 0.52
+      MMLU-Pro: 0.729
+      GPQA: 0.562
+      MATH500: 0.926
+      AIME: 0.483
+      LCB: 0.326
+    ja_mtb:
+      avg: 0.729
+      coding: 0.725
+      extraction: 0.742
+      humanities: 0.661
+      math: 0.953
+      reasoning: 0.709
+      roleplay: 0.679
+      stem: 0.693
+      writing: 0.673
+    en_mtb:
+      avg: 0.753
+      coding: 0.757
+      extraction: 0.755
+      humanities: 0.742
+      math: 0.852
+      reasoning: 0.766
+      roleplay: 0.721
+      stem: 0.691
+      writing: 0.738
+- id: llm-jp/llm-jp-4.1-8b-thinking
+  model_id: llm-jp/llm-jp-4.1-8b-thinking
+  name: llm-jp-4.1-8b-thinking
+  date: '2026-09-28'
+  params: 8.6
+  active_params: 8.6
+  family: llm-jp-4
+  pre_training: llm-jp-4-8b-base
+  reasoning: 'on'
+  sortkey: llm jp 4.1 thinking
+  type:
+  - post
+  url: https://huggingface.co/llm-jp/llm-jp-4.1-8b-thinking
+  results:
+    ja_post:
+      avg: 0.48
+      JamC-QA: 0.501
+      WMT20enja: 0.224
+      WMT20jaen: 0.197
+      MIFEvalJa: 0.743
+      MMLU-ProX: 0.661
+      GPQA: 0.48
+      PolyMathJaHT: 0.172
+      JHumanEval: 0.859
+    en_post:
+      avg: 0.594
+      HellaSwag: 0.836
+      MIFEvalJa: 0.506
+      MMLU-Pro: 0.705
+      GPQA: 0.533
+      MATH500: 0.886
+      AIME: 0.429
+      LCB: 0.266
+    ja_mtb:
+      avg: 0.712
+      coding: 0.668
+      extraction: 0.73
+      humanities: 0.662
+      math: 0.945
+      reasoning: 0.699
+      roleplay: 0.678
+      stem: 0.643
+      writing: 0.672
+    en_mtb:
+      avg: 0.747
+      coding: 0.683
+      extraction: 0.802
+      humanities: 0.689
+      math: 0.863
+      reasoning: 0.767
+      roleplay: 0.734
+      stem: 0.688
+      writing: 0.746
+- id: llm-jp/llm-jp-4.1-33b-thinking
+  model_id: llm-jp/llm-jp-4.1-33b-thinking
+  name: llm-jp-4.1-33b-thinking
+  date: '2026-09-28'
+  params: 33
+  active_params: 33
+  family: llm-jp-4
+  pre_training: llm-jp-4-33b-base
+  reasoning: 'on'
+  sortkey: llm jp 4.1 thinking
+  type:
+  - post
+  url: https://huggingface.co/llm-jp/llm-jp-4.1-33b-thinking
+  results:
+    ja_post:
+      avg: 0.549
+      JamC-QA: 0.56
+      WMT20enja: 0.245
+      WMT20jaen: 0.203
+      MIFEvalJa: 0.783
+      MMLU-ProX: 0.732
+      GPQA: 0.56
+      PolyMathJaHT: 0.392
+      JHumanEval: 0.917
+    en_post:
+      avg: 0.7
+      HellaSwag: 0.878
+      MIFEvalJa: 0.578
+      MMLU-Pro: 0.71
+      GPQA: 0.633
+      MATH500: 0.94
+      AIME: 0.708
+      LCB: 0.45
+    ja_mtb:
+      avg: 0.739
+      coding: 0.765
+      extraction: 0.744
+      humanities: 0.665
+      math: 0.956
+      reasoning: 0.742
+      roleplay: 0.69
+      stem: 0.676
+      writing: 0.676
+    en_mtb:
+      avg: 0.782
+      coding: 0.772
+      extraction: 0.777
+      humanities: 0.76
+      math: 0.876
+      reasoning: 0.789
+      roleplay: 0.765
+      stem: 0.74
+      writing: 0.778
+- id: meta-models/Muse-Glimmer-30B_[high]
+  model_id: meta-models/Muse-Glimmer-30B
+  name: Muse Glimmer 30B [high]
+  date: ''
+  params: 0
+  active_params: 0
+  family: ''
+  reasoning: high
+  sortkey: muse glimmer
+  type:
+  - agent
+  url: https://huggingface.co/meta-models/Muse-Glimmer-30B
+  results:
+    ja_agent:
+      avg: 0.54
+      J-tau: 0.831
+      SimpleQAja: 0.25
+    en_agent:
+      avg: 0.517
+      SimpleQA: 0.156
+      BFCLv3: 0.577
+      τ^2-Bench: 0.787
+      SWE-Bench Pro: 0.488
+      BrowseComp: 0.503
+- id: meta-models/Muse-Glimmer-30B_[medium]
+  model_id: meta-models/Muse-Glimmer-30B
+  name: Muse Glimmer 30B [medium]
+  date: '2026-08-10'
+  params: 30
+  active_params: 30
+  family: Muse Glimmer
+  pre_training: (private)
+  reasoning: medium
+  sortkey: muse glimmer
+  type:
+  - post
+  url: https://huggingface.co/meta-models/Muse-Glimmer-30B
+  results:
+    ja_post:
+      avg: 0.64
+      JamC-QA: 0.641
+      WMT20enja: 0.261
+      WMT20jaen: 0.246
+      MIFEvalJa: 0.876
+      MMLU-ProX: 0.818
+      GPQA: 0.788
+      PolyMathJaHT: 0.556
+      JHumanEval: 0.936
+    en_post:
+      avg: 0.832
+      HellaSwag: 0.911
+      MIFEvalJa: 0.747
+      MMLU-Pro: 0.843
+      GPQA: 0.831
+      MATH500: 0.98
+      AIME: 0.896
+      LCB: 0.618
+    ja_mtb:
+      avg: 0.794
+      coding: 0.813
+      extraction: 0.729
+      humanities: 0.751
+      math: 0.968
+      reasoning: 0.825
+      roleplay: 0.761
+      stem: 0.776
+      writing: 0.731
+    en_mtb:
+      avg: 0.832
+      coding: 0.839
+      extraction: 0.804
+      humanities: 0.809
+      math: 0.96
+      reasoning: 0.852
+      roleplay: 0.796
+      stem: 0.828
+      writing: 0.767
+- id: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16_[on]
   model_id: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
-  name: NVIDIA-Nemotron-3-Super-120B-A12B
+  name: NVIDIA-Nemotron-3-Super-120B-A12B [on]
+  date: ''
+  params: 0
+  active_params: 0
+  family: ''
+  reasoning: 'on'
+  sortkey: nvidia nemotron 3 super a
+  type:
+  - agent
+  url: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
+  results:
+    ja_agent:
+      avg: 0.47
+      J-tau: 0.679
+      SimpleQAja: 0.261
+    en_agent:
+      avg: 0.445
+      SimpleQA: 0.15
+      BFCLv3: 0.586
+      τ^2-Bench: 0.742
+      SWE-Bench Pro: 0.353
+      BrowseComp: 0.318
+- id: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16_[on]
+  model_id: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
+  name: NVIDIA-Nemotron-3-Super-120B-A12B [on]
   date: '2026-03-12'
   params: 120
   active_params: 12
@@ -2628,7 +3523,8 @@
   pre_training: (private)
   reasoning: 'on'
   sortkey: nvidia nemotron 3 super a
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
   results:
     ja_post:
@@ -2670,6 +3566,107 @@
       roleplay: 0.783
       stem: 0.745
       writing: 0.764
+- id: nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16
+  model_id: nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16
+  name: NVIDIA-Nemotron-3-Ultra-550B-A55B
+  date: ''
+  params: 0
+  active_params: 0
+  family: ''
+  reasoning: 'on'
+  sortkey: nvidia nemotron 3 ultra a
+  type:
+  - agent
+  url: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16
+  results:
+    ja_agent:
+      avg: 0.578
+      J-tau: 0.766
+      SimpleQAja: 0.39
+    en_agent:
+      avg: 0.577
+      SimpleQA: 0.366
+      BFCLv3: 0.639
+      τ^2-Bench: 0.852
+      SWE-Bench Pro: 0.475
+      BrowseComp: 0.548
+- id: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+  model_id: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+  name: NVIDIA-Nemotron-3.5-Lightning-30B-A3B
+  date: ''
+  params: 0
+  active_params: 0
+  family: ''
+  reasoning: 'on'
+  sortkey: nvidia nemotron 3.5 lightning a
+  type:
+  - agent
+  url: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+  results:
+    ja_agent:
+      avg: 0.374
+      J-tau: 0.593
+      SimpleQAja: 0.155
+    en_agent:
+      avg: 0.404
+      SimpleQA: 0.14
+      BFCLv3: 0.708
+      τ^2-Bench: 0.692
+      SWE-Bench Pro: 0.314
+      BrowseComp: 0.26
+- id: nvidia/NVIDIA-Nemotron-3.5-Nano-30B-A3B-BF16
+  model_id: nvidia/NVIDIA-Nemotron-3.5-Nano-30B-A3B-BF16
+  name: NVIDIA-Nemotron-3.5-Lightning-30B-A3B
+  date: '2026-08-12'
+  params: 30
+  active_params: 3
+  family: Nemotron 3.5
+  pre_training: (private)
+  reasoning: 'on'
+  sortkey: nvidia nemotron 3.5 lightning a
+  type:
+  - post
+  url: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Nano-30B-A3B-BF16
+  results:
+    ja_post:
+      avg: 0.587
+      JamC-QA: 0.555
+      WMT20enja: 0.193
+      WMT20jaen: 0.192
+      MIFEvalJa: 0.81
+      MMLU-ProX: 0.775
+      GPQA: 0.643
+      PolyMathJaHT: 0.592
+      JHumanEval: 0.937
+    en_post:
+      avg: 0.79
+      HellaSwag: 0.822
+      MIFEvalJa: 0.75
+      MMLU-Pro: 0.728
+      GPQA: 0.662
+      MATH500: 0.98
+      AIME: 0.863
+      LCB: 0.723
+    ja_mtb:
+      avg: 0.706
+      coding: 0.697
+      extraction: 0.684
+      humanities: 0.677
+      math: 0.866
+      reasoning: 0.746
+      roleplay: 0.656
+      stem: 0.692
+      writing: 0.627
+    en_mtb:
+      avg: 0.811
+      coding: 0.815
+      extraction: 0.758
+      humanities: 0.766
+      math: 0.996
+      reasoning: 0.885
+      roleplay: 0.763
+      stem: 0.768
+      writing: 0.736
 - id: nvidia/NVIDIA-Nemotron-Nano-9B-v2-Japanese
   model_id: nvidia/NVIDIA-Nemotron-Nano-9B-v2-Japanese
   name: NVIDIA-Nemotron-Nano-9B-v2-Japanese
@@ -2680,7 +3677,8 @@
   pre_training: Nemotron-Nano-9B-v2-Base
   reasoning: 'on'
   sortkey: nvidia nemotron nano v2 japanese
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2-Japanese
   results:
     ja_post:
@@ -2730,9 +3728,10 @@
   active_params: 0
   family: o3
   pre_training: (private)
-  reasoning: on (medium)
+  reasoning: medium
   sortkey: o3 (o3 2025 04 16)
-  is_post: true
+  type:
+  - post
   url: https://platform.openai.com/docs/models
   results:
     ja_post:
@@ -2782,9 +3781,10 @@
   active_params: 0
   family: o3
   pre_training: (private)
-  reasoning: on (medium)
+  reasoning: medium
   sortkey: o3 mini (o3 mini 2025 01 31)
-  is_post: true
+  type:
+  - post
   url: https://platform.openai.com/docs/models
   results:
     ja_post:
@@ -2836,7 +3836,8 @@
   pre_training: Olmo 3 7B
   reasoning: 'on'
   sortkey: olmo 3 think
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/allenai/Olmo-3-7B-Think
   results:
     ja_post:
@@ -2888,7 +3889,8 @@
   pre_training: Olmo 3 32B
   reasoning: 'on'
   sortkey: olmo 3 think
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/allenai/Olmo-3-32B-Think
   results:
     ja_post:
@@ -2939,7 +3941,8 @@
   family: PLaMo 2
   base: －
   sortkey: plamo 2
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/pfnet/plamo-2-1b
   results:
     ja_pre:
@@ -2975,7 +3978,8 @@
   family: PLaMo 2
   base: －
   sortkey: plamo 2
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/pfnet/plamo-2-8b
   results:
     ja_pre:
@@ -3011,7 +4015,8 @@
   family: PLaMo 3
   base: －
   sortkey: plamo 3 nict
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/pfnet/plamo-3-nict-2b-base
   results:
     ja_pre:
@@ -3047,7 +4052,8 @@
   family: PLaMo 3
   base: －
   sortkey: plamo 3 nict
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/pfnet/plamo-3-nict-8b-base
   results:
     ja_pre:
@@ -3083,7 +4089,8 @@
   family: PLaMo 3
   base: －
   sortkey: plamo 3 nict
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/pfnet/plamo-3-nict-31b-base
   results:
     ja_pre:
@@ -3119,7 +4126,8 @@
   family: Qwen2.5
   base: －
   sortkey: qwen2.5
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/Qwen/Qwen2.5-0.5B
   results:
     ja_pre:
@@ -3155,7 +4163,8 @@
   family: Qwen2.5
   base: －
   sortkey: qwen2.5
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/Qwen/Qwen2.5-1.5B
   results:
     ja_pre:
@@ -3191,7 +4200,8 @@
   family: Qwen2.5
   base: －
   sortkey: qwen2.5
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/Qwen/Qwen2.5-3B
   results:
     ja_pre:
@@ -3227,7 +4237,8 @@
   family: Qwen2.5
   base: －
   sortkey: qwen2.5
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/Qwen/Qwen2.5-7B
   results:
     ja_pre:
@@ -3263,7 +4274,8 @@
   family: Qwen2.5
   base: －
   sortkey: qwen2.5
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/Qwen/Qwen2.5-14B
   results:
     ja_pre:
@@ -3299,7 +4311,8 @@
   family: Qwen2.5
   base: －
   sortkey: qwen2.5
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/Qwen/Qwen2.5-32B
   results:
     ja_pre:
@@ -3335,7 +4348,8 @@
   family: Qwen2.5
   base: －
   sortkey: qwen2.5
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/Qwen/Qwen2.5-72B
   results:
     ja_pre:
@@ -3362,6 +4376,30 @@
       MATH: 0.626
       BBH: 0.847
       HumanEval: 0.554
+- id: Qwen/Qwen3-32B_[on]
+  model_id: Qwen/Qwen3-32B
+  name: Qwen3-32B [on]
+  date: ''
+  params: 0
+  active_params: 0
+  family: ''
+  reasoning: 'on'
+  sortkey: qwen3
+  type:
+  - agent
+  url: https://huggingface.co/Qwen/Qwen3-32B
+  results:
+    ja_agent:
+      avg: 0.256
+      J-tau: 0.425
+      SimpleQAja: 0.087
+    en_agent:
+      avg: 0.266
+      SimpleQA: 0.069
+      BFCLv3: 0.736
+      τ^2-Bench: 0.44
+      SWE-Bench Pro: 0.053
+      BrowseComp: 0.06
 - id: Qwen/Qwen3-0.6B
   model_id: Qwen/Qwen3-0.6B
   name: Qwen3-0.6B
@@ -3372,7 +4410,8 @@
   pre_training: Qwen3-0.6B-Base
   reasoning: 'on'
   sortkey: qwen3
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/Qwen/Qwen3-0.6B
   results:
     ja_post:
@@ -3423,7 +4462,8 @@
   family: Qwen3
   base: －
   sortkey: qwen3
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/Qwen/Qwen3-0.6B-Base
   results:
     ja_pre:
@@ -3460,7 +4500,8 @@
   pre_training: Qwen3-1.7B-Base
   reasoning: 'on'
   sortkey: qwen3
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/Qwen/Qwen3-1.7B
   results:
     ja_post:
@@ -3511,7 +4552,8 @@
   family: Qwen3
   base: －
   sortkey: qwen3
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/Qwen/Qwen3-1.7B-Base
   results:
     ja_pre:
@@ -3548,7 +4590,8 @@
   pre_training: Qwen3-4B-Base
   reasoning: 'on'
   sortkey: qwen3
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/Qwen/Qwen3-4B
   results:
     ja_post:
@@ -3599,7 +4642,8 @@
   family: Qwen3
   base: －
   sortkey: qwen3
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/Qwen/Qwen3-4B-Base
   results:
     ja_pre:
@@ -3635,7 +4679,8 @@
   family: Qwen3
   base: －
   sortkey: qwen3
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/Qwen/Qwen3-8B-Base
   results:
     ja_pre:
@@ -3672,7 +4717,8 @@
   pre_training: Qwen3-8B-Base
   reasoning: 'on'
   sortkey: qwen3
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/Qwen/Qwen3-8B
   results:
     ja_post:
@@ -3723,7 +4769,8 @@
   family: Qwen3
   base: －
   sortkey: qwen3
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/Qwen/Qwen3-14B-Base
   results:
     ja_pre:
@@ -3760,7 +4807,8 @@
   pre_training: Qwen3-14B-Base
   reasoning: 'on'
   sortkey: qwen3
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/Qwen/Qwen3-14B
   results:
     ja_post:
@@ -3802,9 +4850,9 @@
       roleplay: 0.746
       stem: 0.709
       writing: 0.724
-- id: Qwen/Qwen3-32B
+- id: Qwen/Qwen3-32B_[on]
   model_id: Qwen/Qwen3-32B
-  name: Qwen3-32B
+  name: Qwen3-32B [on]
   date: '2025-04-29'
   params: 33
   active_params: 33
@@ -3812,7 +4860,8 @@
   pre_training: (private)
   reasoning: 'on'
   sortkey: qwen3
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/Qwen/Qwen3-32B
   results:
     ja_post:
@@ -3863,7 +4912,8 @@
   family: Qwen3
   base: －
   sortkey: qwen3 a
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/Qwen/Qwen3-30B-A3B-Base
   results:
     ja_pre:
@@ -3900,7 +4950,8 @@
   pre_training: Qwen3-30B-A3B-Base
   reasoning: 'on'
   sortkey: qwen3 a
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/Qwen/Qwen3-30B-A3B
   results:
     ja_post:
@@ -3952,7 +5003,8 @@
   pre_training: (private)
   reasoning: N/A
   sortkey: qwen3 a 2507
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507
   results:
     ja_post:
@@ -4004,7 +5056,8 @@
   pre_training: (private)
   reasoning: 'on'
   sortkey: qwen3 a thinking 2507
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/Qwen/Qwen3-235B-A22B-Thinking-2507
   results:
     ja_post:
@@ -4056,7 +5109,8 @@
   pre_training: (private)
   reasoning: N/A
   sortkey: qwen3 next a
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct
   results:
     ja_post:
@@ -4108,7 +5162,8 @@
   pre_training: (private)
   reasoning: 'on'
   sortkey: qwen3 next a thinking
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Thinking
   results:
     ja_post:
@@ -4160,7 +5215,8 @@
   pre_training: Qwen3-30B-A3B-Base
   reasoning: 'on'
   sortkey: qwen3 swallow a cpt v0.2
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/tokyotech-llm/Qwen-3-Swallow-30B-A3B-CPT-v0.2
   results:
     ja_post:
@@ -4212,7 +5268,8 @@
   pre_training: Qwen3-Swallow-30B-A3B-SFT-v0.2
   reasoning: 'on'
   sortkey: qwen3 swallow a rl v0.2
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/tokyotech-llm/Qwen-3-Swallow-30B-A3B-RL-v0.2
   results:
     ja_post:
@@ -4264,7 +5321,8 @@
   pre_training: Qwen3-Swallow-30B-A3B-CPT-v0.2
   reasoning: 'on'
   sortkey: qwen3 swallow a sft v0.2
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/tokyotech-llm/Qwen-3-Swallow-30B-A3B-SFT-v0.2
   results:
     ja_post:
@@ -4316,7 +5374,8 @@
   pre_training: Qwen3-8B-Base
   reasoning: 'on'
   sortkey: qwen3 swallow cpt v0.2
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/tokyotech-llm/Qwen-3-Swallow-8B-CPT-v0.2
   results:
     ja_post:
@@ -4368,7 +5427,8 @@
   pre_training: Qwen3-32B
   reasoning: 'on'
   sortkey: qwen3 swallow cpt v0.2
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/tokyotech-llm/Qwen-3-Swallow-32B-CPT-v0.2
   results:
     ja_post:
@@ -4420,7 +5480,8 @@
   pre_training: Qwen3-Swallow-30B-A3B-SFT-v0.2
   reasoning: 'on'
   sortkey: qwen3 swallow rl v0.2
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/tokyotech-llm/Qwen-3-Swallow-8B-RL-v0.2
   results:
     ja_post:
@@ -4472,7 +5533,8 @@
   pre_training: Qwen3-Swallow-32B-SFT-v0.2
   reasoning: 'on'
   sortkey: qwen3 swallow rl v0.2
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/tokyotech-llm/Qwen-3-Swallow-32B-RL-v0.2
   results:
     ja_post:
@@ -4524,7 +5586,8 @@
   pre_training: Qwen3-Swallow-8B-CPT-v0.2
   reasoning: 'on'
   sortkey: qwen3 swallow sft v0.2
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/tokyotech-llm/Qwen-3-Swallow-8B-SFT-v0.2
   results:
     ja_post:
@@ -4576,7 +5639,8 @@
   pre_training: Qwen3-Swallow-32-CPT-v0.2
   reasoning: 'on'
   sortkey: qwen3 swallow sft v0.2
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/tokyotech-llm/Qwen-3-Swallow-32B-SFT-v0.2
   results:
     ja_post:
@@ -4618,6 +5682,30 @@
       roleplay: 0.732
       stem: 0.688
       writing: 0.743
+- id: Qwen/Qwen3.5-27B_[on]
+  model_id: Qwen/Qwen3.5-27B
+  name: Qwen3.5-27B [on]
+  date: ''
+  params: 0
+  active_params: 0
+  family: ''
+  reasoning: 'on'
+  sortkey: qwen3.5
+  type:
+  - agent
+  url: https://huggingface.co/Qwen/Qwen3.5-27B
+  results:
+    ja_agent:
+      avg: 0.492
+      J-tau: 0.796
+      SimpleQAja: 0.188
+    en_agent:
+      avg: 0.529
+      SimpleQA: 0.16
+      BFCLv3: 0.79
+      τ^2-Bench: 0.897
+      SWE-Bench Pro: 0.457
+      BrowseComp: 0.452
 - id: Qwen/Qwen3.5-0.8B
   model_id: Qwen/Qwen3.5-0.8B
   name: Qwen3.5-0.8B
@@ -4628,7 +5716,8 @@
   pre_training: Qwen3.5-0.8B-Base
   reasoning: 'on'
   sortkey: qwen3.5
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/Qwen/Qwen3.5-0.8B
   results:
     ja_post:
@@ -4680,7 +5769,8 @@
   pre_training: Qwen3.5-2B-Base
   reasoning: 'on'
   sortkey: qwen3.5
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/Qwen/Qwen3.5-2B
   results:
     ja_post:
@@ -4732,7 +5822,8 @@
   pre_training: Qwen3.5-4B-Base
   reasoning: 'on'
   sortkey: qwen3.5
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/Qwen/Qwen3.5-4B
   results:
     ja_post:
@@ -4784,7 +5875,8 @@
   pre_training: Qwen3.5-9B-Base
   reasoning: 'on'
   sortkey: qwen3.5
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/Qwen/Qwen3.5-9B
   results:
     ja_post:
@@ -4826,9 +5918,9 @@
       roleplay: 0.612
       stem: 0.737
       writing: 0.705
-- id: Qwen/Qwen3.5-27B
+- id: Qwen/Qwen3.5-27B_[on]
   model_id: Qwen/Qwen3.5-27B
-  name: Qwen3.5-27B
+  name: Qwen3.5-27B [on]
   date: '2026-02-16'
   params: 28
   active_params: 28
@@ -4836,7 +5928,8 @@
   pre_training: (private)
   reasoning: 'on'
   sortkey: qwen3.5
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/Qwen/Qwen3.5-27B
   results:
     ja_post:
@@ -4878,6 +5971,30 @@
       roleplay: 0.795
       stem: 0.791
       writing: 0.76
+- id: Qwen/Qwen3.5-397B-A17B
+  model_id: Qwen/Qwen3.5-397B-A17B
+  name: Qwen3.5-397B-A17B
+  date: ''
+  params: 0
+  active_params: 0
+  family: ''
+  reasoning: 'on'
+  sortkey: qwen3.5 a
+  type:
+  - agent
+  url: https://huggingface.co/Qwen/Qwen3.5-397B-A17B
+  results:
+    ja_agent:
+      avg: 0.591
+      J-tau: 0.826
+      SimpleQAja: 0.356
+    en_agent:
+      avg: 0.596
+      SimpleQA: 0.386
+      BFCLv3: 0.795
+      τ^2-Bench: 0.876
+      SWE-Bench Pro: 0.475
+      BrowseComp: 0.463
 - id: Qwen/Qwen3.5-35B-A3B
   model_id: Qwen/Qwen3.5-35B-A3B
   name: Qwen3.5-35B-A3B
@@ -4888,7 +6005,8 @@
   pre_training: Qwen3.5-35B-A3B-Base
   reasoning: 'on'
   sortkey: qwen3.5 a
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/Qwen/Qwen3.5-35B-A3B
   results:
     ja_post:
@@ -4940,7 +6058,8 @@
   pre_training: (private)
   reasoning: 'on'
   sortkey: qwen3.5 a
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/Qwen/Qwen3.5-122B-A10B
   results:
     ja_post:
@@ -4982,6 +6101,107 @@
       roleplay: 0.807
       stem: 0.808
       writing: 0.765
+- id: Qwen/Qwen3.8-27B_[medium]
+  model_id: Qwen/Qwen3.8-27B
+  name: Qwen3.8-27B [medium]
+  date: ''
+  params: 0
+  active_params: 0
+  family: ''
+  reasoning: medium
+  sortkey: qwen3.8
+  type:
+  - agent
+  url: https://huggingface.co/Qwen/Qwen3.8-27B
+  results:
+    ja_agent:
+      avg: 0.466
+      J-tau: 0.821
+      SimpleQAja: 0.111
+    en_agent:
+      avg: 0.522
+      SimpleQA: 0.083
+      BFCLv3: 0.75
+      τ^2-Bench: 0.874
+      SWE-Bench Pro: 0.584
+      BrowseComp: 0.487
+- id: Qwen/Qwen3.8-27B_[on]
+  model_id: Qwen/Qwen3.8-27B
+  name: Qwen3.8-27B [on]
+  date: '2026-08-14'
+  params: 28
+  active_params: 28
+  family: Qwen3.8
+  pre_training: (private)
+  reasoning: 'on'
+  sortkey: qwen3.8
+  type:
+  - post
+  url: https://huggingface.co/Qwen/Qwen3.8-27B
+  results:
+    ja_post:
+      avg: 0.634
+      JamC-QA: 0.573
+      WMT20enja: 0.265
+      WMT20jaen: 0.239
+      MIFEvalJa: 0.757
+      MMLU-ProX: 0.829
+      GPQA: 0.828
+      PolyMathJaHT: 0.648
+      JHumanEval: 0.934
+    en_post:
+      avg: 0.869
+      HellaSwag: 0.94
+      MIFEvalJa: 0.663
+      MMLU-Pro: 0.852
+      GPQA: 0.898
+      MATH500: 0.994
+      AIME: 0.95
+      LCB: 0.789
+    ja_mtb:
+      avg: 0.775
+      coding: 0.817
+      extraction: 0.734
+      humanities: 0.687
+      math: 0.994
+      reasoning: 0.836
+      roleplay: 0.741
+      stem: 0.727
+      writing: 0.666
+    en_mtb:
+      avg: 0.814
+      coding: 0.799
+      extraction: 0.795
+      humanities: 0.731
+      math: 0.976
+      reasoning: 0.837
+      roleplay: 0.808
+      stem: 0.801
+      writing: 0.768
+- id: Qwen/Qwen3.8-2.4T-A95B
+  model_id: Qwen/Qwen3.8-2.4T-A95B
+  name: Qwen3.8-2.4T-A95B
+  date: ''
+  params: 0
+  active_params: 0
+  family: ''
+  reasoning: medium
+  sortkey: qwen3.8 2.4t a
+  type:
+  - agent
+  url: https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B
+  results:
+    ja_agent:
+      avg: 0.648
+      J-tau: 0.818
+      SimpleQAja: 0.478
+    en_agent:
+      avg: 0.664
+      SimpleQA: 0.441
+      BFCLv3: 0.758
+      τ^2-Bench: 0.889
+      SWE-Bench Pro: 0.63
+      BrowseComp: 0.653
 - id: rinna/qwq-bakeneko-32b
   model_id: rinna/qwq-bakeneko-32b
   name: QwQ Bakeneko 32B
@@ -4992,7 +6212,8 @@
   pre_training: Qwen2.5 Bakeneko 32B
   reasoning: 'on'
   sortkey: qwq bakeneko
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/rinna/qwq-bakeneko-32b
   results:
     ja_post:
@@ -5043,7 +6264,8 @@
   family: Sarashina2
   base: －
   sortkey: sarashina2
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/sbintuitions/sarashina2-7b
   results:
     ja_pre:
@@ -5079,7 +6301,8 @@
   family: Sarashina2
   base: －
   sortkey: sarashina2
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/sbintuitions/sarashina2-13b
   results:
     ja_pre:
@@ -5115,7 +6338,8 @@
   family: Sarashina2
   base: －
   sortkey: sarashina2
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/sbintuitions/sarashina2-70b
   results:
     ja_pre:
@@ -5151,7 +6375,8 @@
   family: Sarashina2
   base: －
   sortkey: sarashina2.2
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/sbintuitions/sarashina2.2-0.5b
   results:
     ja_pre:
@@ -5187,7 +6412,8 @@
   family: Sarashina2
   base: －
   sortkey: sarashina2.2
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/sbintuitions/sarashina2.2-1b
   results:
     ja_pre:
@@ -5223,7 +6449,8 @@
   family: Sarashina2
   base: －
   sortkey: sarashina2.2
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/sbintuitions/sarashina2.2-3b
   results:
     ja_pre:
@@ -5260,7 +6487,8 @@
   pre_training: Sarashina2.2 3B
   reasoning: N/A
   sortkey: sarashina2.2 v0.1
-  is_post: true
+  type:
+  - post
   url: https://huggingface.co/sbintuitions/sarashina2.2-3b-instruct-v0.1
   results:
     ja_post:
@@ -5311,7 +6539,8 @@
   family: Qwen2.5
   base: Qwen2.5-1.5B-Instruct
   sortkey: tinyswallow
-  is_post: false
+  type:
+  - pre
   url: https://huggingface.co/SakanaAI/TinySwallow-1.5B
   results:
     ja_pre:
