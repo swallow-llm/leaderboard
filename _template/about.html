@@ -75,6 +75,8 @@
 
 <h2 class="pt-6">{{ about.task.title }}</h2>
 
+{{ task_description(taskspec.ja_agent) }}
+{{ task_description(taskspec.en_agent) }}
 {{ task_description(taskspec.ja_post) }}
 {{ task_description(taskspec.en_post) }}
 {{ task_description(taskspec.ja_mtb) }}
@@ -143,6 +145,11 @@
 </div>
 
 {% if lang == "ja" %}
+
+{% with _title=about.inspect_swallow.title, _content=about.inspect_swallow.content %}
+{% include "block.html" %}
+{% endwith %}
+
 {% with _title=about.issues.title, _content=about.issues.content %}
 {% include "block.html" %}
 {% endwith %}
@@ -153,6 +160,7 @@
   <li><a href="https://tabler.io/admin-template">Tabler Admin Template</a> licensed under MIT License</li>
   <li><a href="https://apexcharts.com/">ApexCharts</a> licensed under MIT License</li>
   <li>Swallow icon by <a href="https://game-icons.net/?ref=svgrepo.com" target="_blank">Game Icons.net</a> in CC Attribution License via <a href="https://www.svgrepo.com/svg/323407/swallow" target="_blank">SVG Repo</a></li>
+  <li>This work was conducted by AIST and Institute of Science Tokyo under FRONTia, a Japanese national program led by the Ministry of Economy, Trade and Industry of Japan (METI) and the New Energy and Industrial Technology Development Organization (NEDO), aimed at developing a domestic multimodal foundation model for AI robots and physical AI.</li>
   <li>The research and development of the large language model Swallow has been supported by the AIST Project "Research and Development on Generative AI Foundation Models in the Physical Domain"</li>
 </ul>
 {% endset %}

@@ -226,6 +226,172 @@ models:
 acknowledgements:
   title: Acknowledgements
 
+inspect_swallow:
+  title: Inspect Swallowの評価設定
+  content: |
+    本リーダーボードは [Inspect AI](https://inspect.aisi.org.uk/) を用いて評価しています．BFCL v3 は [Inspect Evals](https://ukgovernmentbeis.github.io/inspect_evals/) の実装を，それ以外のベンチマークは Swallowチームが Inspect AI 向けに実装した [inspect-swallow](https://github.com/swallow-llm/inspect-swallow) を用います．
+
+    ### 評価方針
+
+    すべてのベンチマークに徹底しているわけではありませんが，Swallowリーダーボードは原則として以下の方針のもとで評価を行っています．
+
+    * 評価フレームワーク [Inspect AI](https://inspect.aisi.org.uk/) (UK AI Security Institute and Meridian Labs) を採用しています．
+    * 既存の実装が存在しないベンチマークおよび，既存の実装に改良の余地があると判断したベンチマークは，Swallowプロジェクトで独自に実装しています．これらの実装は Inspect AI の拡張パッケージ [inspect-swallow](https://github.com/swallow-llm/inspect-swallow) でご利用いただけます．
+    * ツール定義に違反する呼び出しはモデルの責任であると考えて，ツール呼び出しには制約付きデコーディング（[Strict Mode](https://docs.vllm.ai/en/stable/features/tool_calling/)）を使わず，モデルに自由に生成させています．
+    * ツール名の誤り，引数のスキーマ違反，実行時エラーといったツール呼び出しの失敗は，エラー内容をツールの実行結果としてモデルに返して，モデルには回答を続けさせます．すなわち，ツール呼び出しに失敗しても立て直しが可能です．
+    * 推論過程が閉じていない，ツール呼び出しをパースできないといったフォーマット違反の応答は，そのまま次のターンに渡します．
+    * 無限試行を防ぐため，回答のメッセージ数または回答時間に上限を設定しています．上限に達した時点で回答を打ち切り，採点します．
+    * 長文脈対応はモデルの能力のひとつであると考えて，コンテキスト長を制限せずにモデルのデフォルト値を用いています．
+    * 温度などの生成パラメータは指定せずデフォルト値とします．推論の深さ（reasoning effort または推論の on/off）のみをモデルごとに指定します．
+    * リソース不足のエラーに起因する誤評価（いわゆる [実行基盤ノイズ](https://www.anthropic.com/research/infrastructure-noise)）を低減するために，SWEなどで用いるサンドボックスは余裕のあるリソースを割り当てています．
+    * 外部サービスとして，ライブWeb検索は [Tavily](https://tavily.com/)，コンテナ実行は [Daytona.io](http://daytona.io/) を採用しています．ただし，これらのサービスを推奨する意図はありません．
+    * 特定のハーネスを前提とした評価を避けるために，ReAct エージェントループ（[Yao et al. (2023)](https://openreview.net/forum?id=WE_vluYUL-X)）に必要最低限のツールを追加した簡素なハーネスを用いています．
+
+    ### ベンチマークの採用方針
+
+    モデルの能力を定量化するのがベンチマークの役割であり，多様なタスクを想定した優れたベンチマークが数多く構築・公開されています．本リーダーボードでは，次の基準の多くを満たすものを優先して採用しています．
+
+    * Swallowプロジェクトの開発目標に合致すること
+    * 国際的な採用実績があること
+    * 実社会で利用されやすいタスクであること
+    * データセットの構築過程や品質検証の結果が公開されていること
+    * 日本語での課題を明らかにできること
+
+    エージェントモデルの能力は急速に進歩しており，評価の目的は統制された環境で能力を測ることだけではなくなりつつあり，実社会での経済的価値，科学的発見の支援，再帰的な自己改善といった目標を意識したベンチマークも増えています．本リーダーボードもこうした動向を踏まえて，採用するベンチマークを見直していきます．
+
+    ---
+
+    ### BFCL v3
+
+    関数呼び出しの正確さを評価するベンチマークです．単一・複数・並列の関数呼び出し，呼び出すべき関数がない場合の判断，複数ターンにわたる関数呼び出しといった，多様な設問が含まれます．
+
+    * タスク分類：汎用ツール使用
+    * 出典：[Patil et al. (2025)](https://openreview.net/forum?id=2GmDdhBdDk)
+    * 実装：`inspect_evals/bfcl` [Inspect Evals](https://ukgovernmentbeis.github.io/inspect_evals/evals/bfcl/)
+    * データセット：[ShishirPatil/gorilla](https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard)
+    * ライセンス：Apache 2.0
+    * 設問数：4,423問
+    * メッセージ数上限：200件
+    * 評価対象：[BFCL Leaderboard v3](https://gorilla.cs.berkeley.edu/blogs/13_bfcl_v3_multi_turn.html#composition) と同じ Non-Live，Live，Hallucination，Multi-Turn の4カテゴリです．これらに属さないサブカテゴリは評価しません．BFCL v4 で追加されたサブカテゴリも対象外です．
+    * 評価尺度：全体の正解率．BFCL Leaderboard v3 と同じ重みでサブカテゴリ別の正解率を加重平均します．
+
+    ### SWE-Bench Pro
+
+    実在する GitHub リポジトリの課題（issue）を解決するソフトウェア開発のベンチマークです．エージェントはサンドボックス内でリポジトリを修正し，単体テスト通過により採点されます．
+
+    * タスク分類：ソフトウェア開発（SWE）
+    * 出典：[Deng et al. (2026)](https://openreview.net/forum?id=uEVTdoAbnK)
+    * 実装：`inspect_swallow/cais_swebenchpro` [inspect-swallow](https://github.com/swallow-llm/inspect-swallow)
+    * 主な変更点：Go言語の設問がすべて不正解になる実装（Inspect Harbor）の修正
+    * データセット：[cais/swebenchpro](https://hub.harborframework.com/datasets/cais/swebenchpro/latest)．[scaleapi/SWE-bench_Pro-os](https://github.com/scaleapi/SWE-bench_Pro-os) の公開サブセットに，git 履歴の隔離および GitHub 接続遮断を加えた派生版．
+    * ライセンス：設問の出典リポジトリのライセンスに準拠
+    * 設問数：731問
+    * ハーネス：ReAct ループ，Python，Shell，テキスト編集ツール．コンテキスト圧縮あり（要約方式）
+    * 実行環境：サンドボックス（vCPU 2，メモリ 8GB，ディスク 10GB）
+    * メッセージ数上限：300件
+    * 実行時間上限：1問あたり3時間
+    * 評価尺度：Pass@1
+    * 注意事項
+      * 環境の相違（git 履歴の隔離と GitHub遮断）があるため [SWE-Bench Pro Leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public) のスコアとは直接比較できません．
+      * ウェブ上で正解（issue の修正方法）を探し出し，それを利用するモデルがいることを確認しています．
+      
+    ### τ2-bench
+
+    顧客対応エージェントを評価するベンチマークです．エージェントは顧客役の LLM と複数ターンの対話をしながら，業務ポリシーに従ってツールを操作し，問い合わせを解決します．
+
+    * タスク分類：問い合わせ応対
+    * 出典：[Barres et al. (2026)](https://openreview.net/forum?id=OC2z7iSQKa)
+    * 実装：`inspect_swallow/tau2_{airline, retail, telecom}` [inspect-swallow](https://github.com/swallow-llm/inspect-swallow)
+    * 主な変更点：公式実装で行われた設問修正の反映および，顧客役モデルの変更
+    * データセット：[sierra-research/tau2-bench](https://github.com/sierra-research/tau2-bench) v1.0.1
+    * ライセンス：MIT
+    * 設問数：278問（airline 50問，retail 114問，telecom 114問）
+    * エージェント：ベンチマーク独自の対話エージェント．コンテキスト圧縮無効
+    * 顧客役モデル：GPT-5.6-Luna（推論 medium）
+    * 採点：対話後のデータベースの状態をルールベースで判定．retail のみ LLM-as-a-Judge を併用
+    * メッセージ数上限：200件
+    * 評価尺度：Pass^1．airline，retail，telecom のスコアのマクロ平均
+    * 注意事項：設問数が少ないことによる統計誤差および，顧客役モデルが対話進行に及ぼす影響が大きいため，異なるリーダーボードとの比較が困難です．
+
+    ### BrowseComp
+
+    ニッチな情報を，Web 検索を繰り返して探し当てる能力を評価するベンチマークです．答えは短く検証しやすいファクトイド型の質問応答ですが，解答の手がかりを得るためには多数の検索およびWebページの閲覧を必要とします．
+
+    * タスク分類：Deep Search（深層検索）
+    * 出典：[Wei et al. (2025)](https://arxiv.org/abs/2504.12516)
+    * 実装：`inspect_swallow/browse_comp` [inspect-swallow](https://github.com/swallow-llm/inspect-swallow)
+    * 主な変更点：Tavilyに適合した検索ツールの実装および，正解を掲載している主なドメイン（Hugging Face や GitHub など）の遮断
+    * データセット：[openai/simple-evals](https://github.com/openai/simple-evals)
+    * ライセンス：MIT
+    * 設問数：300問．全1,266問から無作為抽出
+    * エージェント：ReAct エージェント．コンテキスト圧縮有効
+    * ツール
+        * Web 検索：[Tavily Search](https://docs.tavily.com/documentation/api-reference/endpoint/search)（search_depth は advanced，AI による回答は無効）
+        * ページ取得：[Tavily Extract](https://docs.tavily.com/documentation/api-reference/endpoint/extract)（extract_depth は advanced，テキスト形式）
+        * OpenAI や Anthropic のモデルを含め，全てのモデルの評価を Tavily で実施
+    * 採点：GPT-5.4-mini（推論 medium）による LLM-as-a-Judge
+    * メッセージ数上限：300件
+    * 評価尺度：正解率
+    * 注意事項：検索サービスおよび検索ツール実装の影響が大きいため，異なるリーダーボードとの比較が困難です．
+
+    ### SimpleQA Verified
+
+    ニッチな百科事典的知識を問う質問応答ベンチマーク SimpleQA [Wei et al. (2024)](https://arxiv.org/abs/2411.04368) から，誤りや重複を除いて1,000問に精選したVerified版 [Haas et al. (2025)](https://arxiv.org/abs/2509.07968) です．
+    Web検索あり・なし の2通りが選択可能で，本リーダーボードでは Web 検索ありの評価を掲載しています．
+
+    * タスク分類：ニッチ質問応答
+    * 出典：[Haas et al. (2025)](https://arxiv.org/abs/2509.07968)
+    * 実装：`inspect_swallow/simpleqa_verified` [inspect-swallow](https://github.com/swallow-llm/inspect-swallow)
+    * 主な変更点：Web検索に対応，正解を掲載している主なドメインを遮断
+    * データセット：[deepmind/simpleqa-verified](https://www.kaggle.com/benchmarks/deepmind/simpleqa-verified)
+    * ライセンス：MIT
+    * 設問数：1,000問
+    * エージェント：Web 検索なしではツールなし．Web 検索ありでは ReAct エージェント，コンテキスト圧縮有効
+    * Web検索ツール：Tavily Search, Tavily Extract （BrowseComp と共通）
+    * 採点：GPT-5.4-mini（推論 medium）
+    * メッセージ数上限：50件
+    * 評価尺度：F値
+
+    ## 評価尺度について
+
+    SimpleQA では，モデルは「わからない」と答えてもよいことになっています．そこで回答を正解，不正解，未回答の3つに分類し，全設問に対する正解率 p と，回答した設問に対する正解率 r の調和平均 2pr/(p+r) をF値とします [Wei et al. (2024)](https://arxiv.org/abs/2411.04368)．
+
+    ### Japanese SimpleQA
+
+    日本に関するニッチな百科事典的知識を日本語で問う質問応答ベンチマークです．
+    SimpleQA Verified と同じく，Web検索あり・なし の2通りが選択可能で，本リーダーボードでは Web 検索ありの評価を掲載しています．
+
+    * タスク分類：ニッチ質問応答
+    * 出典：[三上・鈴木 (2025)](https://ipsj.ixsq.nii.ac.jp/records/2006071)
+    * 実装：`inspect_swallow/japanese_simpleqa` [inspect-swallow](https://github.com/swallow-llm/inspect-swallow)
+    * 主な変更点：Web検索に対応，正解を掲載している主なドメインを遮断
+    * データセット：[pfnet-research/japanese-simpleqa](https://github.com/pfnet-research/japanese-simpleqa/)
+    * ライセンス：Apache 2.0
+    * 設問数：1,000問（全3,000問から無作為抽出）
+    * エージェント：Web 検索なしではツールなし．Web 検索ありでは ReAct エージェント，コンテキスト圧縮有効
+    * Web検索ツール：Tavily Search, Tavily Extract （BrowseComp と共通）．対象国は日本に設定
+    * 採点：GPT-5.4-mini（推論 medium）
+    * メッセージ数上限：50件
+    * 評価尺度：F値．定義は SimpleQA Verified を参照
+
+    ### J-tau
+
+    τ2-bench [Barres et al. (2026)](https://openreview.net/forum?id=OC2z7iSQKa) を日本向けにローカライズした問い合わせ応対のベンチマークです．
+
+    * タスク分類：問い合わせ応対
+    * 出典：[Yano et al. (2026)](https://arxiv.org/abs/2610.19638)
+    * 実装：`inspect_swallow/j_tau_{airline, retail, telecom}` [inspect-swallow](https://github.com/swallow-llm/inspect-swallow)
+    * 主な変更点：システムメッセージのあいまいな指示の削除および，顧客役モデルの変更
+    * データセット：[sbintuitions/j-tau-bench](https://github.com/sbintuitions/j-tau-bench)
+    * ライセンス：Modified MIT
+    * 設問数：278問（airline 50問，retail 114問，telecom 114問）
+    * エージェント：ベンチマーク独自の対話エージェント．コンテキスト圧縮無効
+    * 顧客役モデル：GPT-5.6-Luna（推論 medium）
+    * 採点：対話後のデータベースの状態をルールベースで判定．retail のみ LLM-as-a-Judge を併用
+    * メッセージ数上限：200件
+    * 評価尺度：Pass^1．airline，retail，telecom のスコアのマクロ平均
+    * 注意事項：設問数が少ないことによる統計誤差および，顧客役モデルが対話進行に及ぼす影響が大きいため，異なるリーダーボードとの比較が困難です．
+
 issues: 
   title: 評価時に発生した問題
   content: |

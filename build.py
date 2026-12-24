@@ -170,6 +170,7 @@ if __name__ == '__main__':
         # About page.
         about = load_yaml('_data/about.yml', lang)
         about['issues']['content'] = md.render(about['issues']['content'])
+        about['inspect_swallow']['content'] = md.render(about['inspect_swallow']['content'])
         args = dict(
             about=about,
             models={m['id']: m for m in models},

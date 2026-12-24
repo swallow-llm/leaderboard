@@ -70,15 +70,15 @@
   results:
     ja_agent:
       avg: 0.857
-      J-tau: 0.765
       SimpleQAja: 0.949
+      J-tau: 0.765
     en_agent:
       avg: 0.7
-      SimpleQA: 0.974
       BFCLv3: 0.788
+      SimpleQA: 0.974
+      BrowseComp: 0.33
       τ^2-Bench: 0.874
       SWE-Bench Pro: 0.535
-      BrowseComp: 0.33
 - id: anthropic/claude-opus-5
   model_id: anthropic/claude-opus-5
   name: Claude Opus 5
@@ -94,15 +94,15 @@
   results:
     ja_agent:
       avg: 0.914
-      J-tau: 0.869
       SimpleQAja: 0.96
+      J-tau: 0.869
     en_agent:
       avg: 0.854
-      SimpleQA: 0.984
       BFCLv3: 0.774
+      SimpleQA: 0.984
+      BrowseComp: 0.812
       τ^2-Bench: 0.912
       SWE-Bench Pro: 0.788
-      BrowseComp: 0.812
 - id: cyberagent/DeepSeek-R1-Distill-Qwen-32B-Japanese
   model_id: cyberagent/DeepSeek-R1-Distill-Qwen-32B-Japanese
   name: DeepSeek-R1-Distill-Qwen-32B-Japanese
@@ -171,15 +171,15 @@
   results:
     ja_agent:
       avg: 0.909
-      J-tau: 0.874
       SimpleQAja: 0.944
+      J-tau: 0.874
     en_agent:
       avg: 0.818
-      SimpleQA: 0.983
       BFCLv3: 0.724
+      SimpleQA: 0.983
+      BrowseComp: 0.85
       τ^2-Bench: 0.916
       SWE-Bench Pro: 0.616
-      BrowseComp: 0.85
 - id: google/diffusiongemma-26B-A4B-it
   model_id: google/diffusiongemma-26B-A4B-it
   name: DiffusionGemma 26B-A4B IT
@@ -1190,15 +1190,15 @@
   results:
     ja_agent:
       avg: 0.849
-      J-tau: 0.761
       SimpleQAja: 0.936
+      J-tau: 0.761
     en_agent:
       avg: 0.649
-      SimpleQA: 0.966
       BFCLv3: 0.772
+      SimpleQA: 0.966
+      BrowseComp: 0.457
       τ^2-Bench: 0.657
       SWE-Bench Pro: 0.393
-      BrowseComp: 0.457
 - id: google/gemma-4-26B-A4B-it
   model_id: google/gemma-4-26B-A4B-it
   name: Gemma 4 26B-A4B IT
@@ -1585,15 +1585,15 @@
   results:
     ja_agent:
       avg: 0.886
-      J-tau: 0.836
       SimpleQAja: 0.937
+      J-tau: 0.836
     en_agent:
       avg: 0.74
-      SimpleQA: 0.957
       BFCLv3: 0.673
+      SimpleQA: 0.957
+      BrowseComp: 0.687
       τ^2-Bench: 0.86
       SWE-Bench Pro: 0.524
-      BrowseComp: 0.687
 - id: gpt-5.4-2026-03-05
   model_id: gpt-5.4-2026-03-05
   name: GPT-5.4 Thinking (gpt-5.4-2026-03-05)
@@ -1662,15 +1662,15 @@
   results:
     ja_agent:
       avg: 0.891
-      J-tau: 0.815
       SimpleQAja: 0.967
+      J-tau: 0.815
     en_agent:
       avg: 0.802
-      SimpleQA: 0.983
       BFCLv3: 0.71
+      SimpleQA: 0.983
+      BrowseComp: 0.883
       τ^2-Bench: 0.836
       SWE-Bench Pro: 0.596
-      BrowseComp: 0.883
 - id: openai/gpt-oss-20b_[medium]
   model_id: openai/gpt-oss-20b
   name: gpt-oss-20b [medium]
@@ -1739,15 +1739,15 @@
   results:
     ja_agent:
       avg: 0.712
-      J-tau: 0.528
       SimpleQAja: 0.897
+      J-tau: 0.528
     en_agent:
       avg: 0.479
-      SimpleQA: 0.915
       BFCLv3: 0.548
+      SimpleQA: 0.915
+      BrowseComp: 0.24
       τ^2-Bench: 0.595
       SWE-Bench Pro: 0.099
-      BrowseComp: 0.24
 - id: openai/gpt-oss-120b_[medium]
   model_id: openai/gpt-oss-120b
   name: gpt-oss-120b [medium]
@@ -1816,15 +1816,15 @@
   results:
     ja_agent:
       avg: 0.811
-      J-tau: 0.685
       SimpleQAja: 0.936
+      J-tau: 0.685
     en_agent:
       avg: 0.617
-      SimpleQA: 0.974
       BFCLv3: 0.605
+      SimpleQA: 0.974
+      BrowseComp: 0.313
       τ^2-Bench: 0.826
       SWE-Bench Pro: 0.367
-      BrowseComp: 0.313
 - id: tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1
   model_id: tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1
   name: GPT-OSS-Swallow-20B-RL-v0.1
@@ -1999,15 +1999,15 @@
   results:
     ja_agent:
       avg: 0.771
-      J-tau: 0.599
       SimpleQAja: 0.942
+      J-tau: 0.599
     en_agent:
       avg: 0.555
-      SimpleQA: 0.967
       BFCLv3: 0.563
+      SimpleQA: 0.967
+      BrowseComp: 0.27
       τ^2-Bench: 0.665
       SWE-Bench Pro: 0.311
-      BrowseComp: 0.27
 - id: tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.1
   model_id: tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.1
   name: GPT-OSS-Swallow-20B-SFT-v0.1
@@ -2182,15 +2182,15 @@
   results:
     ja_agent:
       avg: 0.679
-      J-tau: 0.468
       SimpleQAja: 0.89
+      J-tau: 0.468
     en_agent:
       avg: 0.525
-      SimpleQA: 0.971
       BFCLv3: 0.575
+      SimpleQA: 0.971
+      BrowseComp: 0.257
       τ^2-Bench: 0.555
       SWE-Bench Pro: 0.267
-      BrowseComp: 0.257
 - id: thinkingmachines/Inkling-Small
   model_id: thinkingmachines/Inkling-Small
   name: Inkling-Small
@@ -2206,15 +2206,15 @@
   results:
     ja_agent:
       avg: 0.877
-      J-tau: 0.799
       SimpleQAja: 0.955
+      J-tau: 0.799
     en_agent:
       avg: 0.688
-      SimpleQA: 0.982
       BFCLv3: 0.71
+      SimpleQA: 0.982
+      BrowseComp: 0.487
       τ^2-Bench: 0.787
       SWE-Bench Pro: 0.472
-      BrowseComp: 0.487
 - id: moonshotai/Kimi-K3
   model_id: moonshotai/Kimi-K3
   name: Kimi K3
@@ -2230,15 +2230,15 @@
   results:
     ja_agent:
       avg: 0.909
-      J-tau: 0.861
       SimpleQAja: 0.958
+      J-tau: 0.861
     en_agent:
       avg: 0.811
-      SimpleQA: 0.981
       BFCLv3: 0.722
+      SimpleQA: 0.981
+      BrowseComp: 0.813
       τ^2-Bench: 0.874
       SWE-Bench Pro: 0.668
-      BrowseComp: 0.813
 - id: meta-llama/Meta-Llama-3.1-8B
   model_id: meta-llama/Meta-Llama-3.1-8B
   name: Llama 3.1 8B
@@ -3456,15 +3456,15 @@
   results:
     ja_agent:
       avg: 0.897
-      J-tau: 0.831
       SimpleQAja: 0.963
+      J-tau: 0.831
     en_agent:
       avg: 0.669
-      SimpleQA: 0.988
       BFCLv3: 0.577
+      SimpleQA: 0.988
+      BrowseComp: 0.503
       τ^2-Bench: 0.787
       SWE-Bench Pro: 0.488
-      BrowseComp: 0.503
 - id: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16_[on]
   model_id: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
   name: NVIDIA-Nemotron-3-Super-120B-A12B [on]
@@ -3533,15 +3533,15 @@
   results:
     ja_agent:
       avg: 0.783
-      J-tau: 0.679
       SimpleQAja: 0.888
+      J-tau: 0.679
     en_agent:
       avg: 0.595
-      SimpleQA: 0.975
       BFCLv3: 0.586
+      SimpleQA: 0.975
+      BrowseComp: 0.318
       τ^2-Bench: 0.742
       SWE-Bench Pro: 0.353
-      BrowseComp: 0.318
 - id: nvidia/Nemotron-3-Ultra-550B-A55B
   model_id: nvidia/Nemotron-3-Ultra-550B-A55B
   name: NVIDIA-Nemotron-3-Ultra-550B-A55B
@@ -3557,15 +3557,15 @@
   results:
     ja_agent:
       avg: 0.85
-      J-tau: 0.766
       SimpleQAja: 0.933
+      J-tau: 0.766
     en_agent:
       avg: 0.699
-      SimpleQA: 0.98
       BFCLv3: 0.639
+      SimpleQA: 0.98
+      BrowseComp: 0.548
       τ^2-Bench: 0.852
       SWE-Bench Pro: 0.475
-      BrowseComp: 0.548
 - id: nvidia/NVIDIA-Nemotron-3.5-Nano-30B-A3B-BF16
   model_id: nvidia/NVIDIA-Nemotron-3.5-Nano-30B-A3B-BF16
   name: NVIDIA-Nemotron-3.5-Lightning-30B-A3B
@@ -3634,15 +3634,15 @@
   results:
     ja_agent:
       avg: 0.738
-      J-tau: 0.593
       SimpleQAja: 0.883
+      J-tau: 0.593
     en_agent:
       avg: 0.588
-      SimpleQA: 0.966
       BFCLv3: 0.708
+      SimpleQA: 0.966
+      BrowseComp: 0.26
       τ^2-Bench: 0.692
       SWE-Bench Pro: 0.314
-      BrowseComp: 0.26
 - id: nvidia/NVIDIA-Nemotron-Nano-9B-v2-Japanese
   model_id: nvidia/NVIDIA-Nemotron-Nano-9B-v2-Japanese
   name: NVIDIA-Nemotron-Nano-9B-v2-Japanese
@@ -4870,15 +4870,15 @@
   results:
     ja_agent:
       avg: 0.498
-      J-tau: 0.425
       SimpleQAja: 0.57
+      J-tau: 0.425
     en_agent:
       avg: 0.436
-      SimpleQA: 0.892
       BFCLv3: 0.736
+      SimpleQA: 0.892
+      BrowseComp: 0.06
       τ^2-Bench: 0.44
       SWE-Bench Pro: 0.053
-      BrowseComp: 0.06
 - id: Qwen/Qwen3-30B-A3B-Base
   model_id: Qwen/Qwen3-30B-A3B-Base
   name: Qwen3-30B-A3B-Base
@@ -5938,15 +5938,15 @@
   results:
     ja_agent:
       avg: 0.868
-      J-tau: 0.796
       SimpleQAja: 0.94
+      J-tau: 0.796
     en_agent:
       avg: 0.713
-      SimpleQA: 0.967
       BFCLv3: 0.79
+      SimpleQA: 0.967
+      BrowseComp: 0.452
       τ^2-Bench: 0.897
       SWE-Bench Pro: 0.457
-      BrowseComp: 0.452
 - id: Qwen/Qwen3.5-35B-A3B
   model_id: Qwen/Qwen3.5-35B-A3B
   name: Qwen3.5-35B-A3B
@@ -6068,15 +6068,15 @@
   results:
     ja_agent:
       avg: 0.884
-      J-tau: 0.826
       SimpleQAja: 0.943
+      J-tau: 0.826
     en_agent:
       avg: 0.718
-      SimpleQA: 0.982
       BFCLv3: 0.795
+      SimpleQA: 0.982
+      BrowseComp: 0.463
       τ^2-Bench: 0.876
       SWE-Bench Pro: 0.475
-      BrowseComp: 0.463
 - id: Qwen/Qwen3.8-27B_[on]
   model_id: Qwen/Qwen3.8-27B
   name: Qwen3.8-27B [on]
@@ -6145,15 +6145,15 @@
   results:
     ja_agent:
       avg: 0.88
-      J-tau: 0.821
       SimpleQAja: 0.94
+      J-tau: 0.821
     en_agent:
       avg: 0.733
-      SimpleQA: 0.968
       BFCLv3: 0.75
+      SimpleQA: 0.968
+      BrowseComp: 0.487
       τ^2-Bench: 0.874
       SWE-Bench Pro: 0.584
-      BrowseComp: 0.487
 - id: Qwen/Qwen3.8-2.4T-A95B
   model_id: Qwen/Qwen3.8-2.4T-A95B
   name: Qwen3.8-2.4T-A95B
@@ -6169,15 +6169,15 @@
   results:
     ja_agent:
       avg: 0.885
-      J-tau: 0.818
       SimpleQAja: 0.951
+      J-tau: 0.818
     en_agent:
       avg: 0.783
-      SimpleQA: 0.985
       BFCLv3: 0.758
+      SimpleQA: 0.985
+      BrowseComp: 0.653
       τ^2-Bench: 0.889
       SWE-Bench Pro: 0.63
-      BrowseComp: 0.653
 - id: rinna/qwq-bakeneko-32b
   model_id: rinna/qwq-bakeneko-32b
   name: QwQ Bakeneko 32B

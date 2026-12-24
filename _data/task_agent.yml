@@ -29,52 +29,21 @@ ja_agent:
       metric:
         ja: 平均
         en: Average
-    - name: J-tau
-      field: inspect_swallow/j_tau/overall/pass_hat_1
-      title:
-        ja: 自動応答 (J-tau)
-        en: Conversation (J-tau)
-      short: J-tau
-      description:
-        ja: 日本語自動応答
-        en: Japanese conversation
-      version: v1.0
-      category:
-        ja: 自動応答
-        en: Conversation
-      metric:
-        ja: ""
-        en: ""
-      input:
-        ja: ""
-        en: ""
-      format:
-        ja: ""
-        en: ""
-      link:
-        href: https://arxiv.org/abs/2610.19638
-        author:
-          ja: Yano et al.
-          en: Yano et al.
-        year: 2026
     - name: SimpleQAja
       field: inspect_swallow/japanese_simpleqa/with-search/f-score
       title:
-        ja: 日本語SimpleQA (検索あり)
-        en: Japanese SimpleQA (with Search)
+        ja: 質問応答 (日本語SimpleQA)
+        en: Q&A (Japanese SimpleQA)
       short: SimpleQA (Ja, search)
       description:
-        ja: 検索に基づく日本語質問応答
-        en: Search-based Japanese question answering
+        ja: 検索を活用した日本語の質問応答
+        en: Japanese question answering utilizing search
       category:
         ja: 日本語質問応答
         en: Japanese Question Answering
       metric:
-        ja: ""
-        en: ""
-      input:
-        ja: ""
-        en: ""
+        ja: F値
+        en: F-Score
       link:
         href:
           ja: https://ipsj.ixsq.nii.ac.jp/records/2006071
@@ -85,6 +54,28 @@ ja_agent:
         year:
           ja: 2026
           en: 2026
+    - name: J-tau
+      field: inspect_swallow/j_tau/overall/pass_hat_1
+      title:
+        ja: 顧客対応 (J-tau)
+        en: Customer Support (J-tau)
+      short: J-tau
+      description:
+        ja: 日本語での顧客対応
+        en: Customer support in Japanese
+      version: v1.0
+      category:
+        ja: 顧客対応
+        en: Customer Support
+      metric:
+        ja: "Pass@1"
+        en: "Pass@1"
+      link:
+        href: https://arxiv.org/abs/2610.19638
+        author:
+          ja: Yano et al.
+          en: Yano et al.
+        year: 2026
 
 en_agent:
   for: ['agent']
@@ -113,77 +104,82 @@ en_agent:
       metric:
         ja: 平均
         en: Average
-    - name: SimpleQA
-      field: inspect_swallow/simpleqa_verified/with-search/f-score
-      title:
-        ja: SimpleQA (verified, search)
-        en: SimpleQA (verified, search)
-      short: SimpleQA
-      description:
-        ja: 検索に基づく英語質問応答
-        en: Search-based English question answering
-      category:
-        ja: 検索に基づく質問応答
-        en: Search-based question answering
-      metric:
-        ja: ""
-        en: ""
-      input:
-        ja: ""
-        en: ""
-      format:
-        ja: ""
-        en: ""
-      link:
-        href: https://arxiv.org/abs/2411.04368
-        author: wei et al.
-        year: 2024
     - name: BFCLv3
       field: inspect_evals/bfcl/overall/accuracy
-      title: BFCL v3
+      title:
+        ja: ツール利用 (BFCL v3)
+        en: Tool use (BFCL v3)
       short: BFCL v3
       description:
-        ja: ツール利用
-        en: Tool use
+        ja: 汎用ツール利用
+        en: General tool use
       category:
         ja: ツール利用
         en: Tool use
       metric:
-        ja: ""
-        en: ""
-      input:
-        ja: ""
-        en: ""
-      format:
-        ja: ""
-        en: ""
+        ja: "正解率"
+        en: "Accuracy"
       link:
         href: https://openreview.net/forum?id=2GmDdhBdDk
         author: Patil et al.
         year: 2025
+    - name: SimpleQA
+      field: inspect_swallow/simpleqa_verified/with-search/f-score
+      title:
+        ja: 質問応答 (SimpleQA厳選版)
+        en: Q&A (SimpleQA verified)
+      short: SimpleQA
+      description:
+        ja: 検索を活用した英語の質問応答
+        en: English question answering utilizing search
+      category:
+        ja: 英語質問応答
+        en: English Question Answering
+      metric:
+        ja: F値
+        en: F-Score
+      link:
+        href: https://arxiv.org/abs/2411.04368
+        author: wei et al.
+        year: 2024
+    - name: BrowseComp
+      field: inspect_swallow/browse_comp/accuracy
+      title:
+        ja: 検索 (BrowseComp)
+        en: Search (BrowseComp)
+      short:
+        ja: BrowseComp
+        en: BrowseComp
+      description:
+        ja: 検索
+        en: Search
+      category:
+        ja: 深い検索
+        en: Deep Search
+      metric:
+        ja: "正解率"
+        en: "Accuracy "
+      link:
+        href: https://arxiv.org/abs/2504.12516
+        author: Wei et al.
+        year: 2025
     - name: τ^2-Bench
       field: inspect_swallow/tau2/overall/pass_hat_1
       title:
-        ja: 自動応答 (τ^2)
-        en: Conversation (τ^2)
+        ja: 顧客応対 (τ^2)
+        en: Customer Support (τ^2)
       short:
         ja: τ^2
         en: τ^2
       description:
-        ja: 英語自動応答
-        en: English conversation
+        ja: 英語での顧客応対
+        en: Customer support in English
       category:
-        ja: 自動応答
-        en: Conversation
+        ja: 顧客応対
+        en: Customer Support
       metric:
-        ja: ""
-        en: ""
-      input:
-        ja: ""
-        en: ""
-      format:
-        ja: ""
-        en: ""
+        ja: "Pass@1"
+        en: "Pass@1"
       link:
         href: https://openreview.net/forum?id=OC2z7iSQKa
         author: Barres et al.
@@ -197,48 +193,15 @@ en_agent:
         ja: SWE-Bench Pro
         en: SWE-Bench Pro
       description:
-        ja: ソフトウェアエンジニアリング
+        ja: ソフトウェア開発
         en: Software engineering
       category:
         ja: ソフトウェア
         en: Software
       metric:
-        ja: ""
-        en: ""
-      input:
-        ja: ""
-        en: ""
-      format:
-        ja: ""
-        en: ""
+        ja: "Pass@1"
+        en: "Pass@1"
       link:
         href: https://openreview.net/forum?id=VTF8yNQM66
         author: Jimenez et al.
         year: 2024
-    - name: BrowseComp
-      field: inspect_swallow/browse_comp/accuracy
-      title:
-        ja: ブラウザ (BrowseComp)
-        en: Browsing (BrowseComp)
-      short:
-        ja: BrowseComp
-        en: BrowseComp
-      description:
-        ja: ブラウザの操作
-        en: Browsing
-      category:
-        ja: ブラウザ
-        en: Browsing
-      metric:
-        ja: ""
-        en: ""
-      input:
-        ja: ""
-        en: ""
-      format:
-        ja: ""
-        en: ""
-      link:
-        href: https://arxiv.org/abs/2504.12516
-        author: Wei et al.
-        year: 2025
