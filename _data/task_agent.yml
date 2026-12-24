@@ -57,15 +57,15 @@ ja_agent:
     - name: J-tau
       field: inspect_swallow/j_tau/overall/pass_hat_1
       title:
-        ja: 顧客対応 (J-tau)
+        ja: 顧客応対 (J-tau)
         en: Customer Support (J-tau)
       short: J-tau
       description:
-        ja: 日本語での顧客対応
+        ja: 日本語での顧客応対
         en: Customer support in Japanese
       version: v1.0
       category:
-        ja: 顧客対応
+        ja: 顧客応対
         en: Customer Support
       metric:
         ja: "Pass@1"
@@ -145,17 +145,17 @@ en_agent:
     - name: BrowseComp
       field: inspect_swallow/browse_comp/accuracy
       title:
-        ja: 検索 (BrowseComp)
-        en: Search (BrowseComp)
+        ja: 情報探索 (BrowseComp)
+        en: Information Seeking (BrowseComp)
       short:
         ja: BrowseComp
         en: BrowseComp
       description:
+        ja: 目的に向かって情報を探す
+        en: Seeking for Information to achieve a goal
+      category:
         ja: 検索
         en: Search
-      category:
-        ja: 深い検索
-        en: Deep Search
       metric:
         ja: "正解率"
         en: "Accuracy "

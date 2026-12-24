@@ -1984,14 +1984,14 @@
       roleplay: 0.71
       stem: 0.74
       writing: 0.656
-- id: tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2_[high]
+- id: tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2_[medium]
   model_id: tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2
-  name: GPT-OSS-Swallow-20B-RL-v0.2 [high]
+  name: GPT-OSS-Swallow-20B-RL-v0.2 [medium]
   date: '2026-12-18'
   params: 22
   active_params: 3.6
   family: gpt-oss
-  reasoning: high
+  reasoning: medium
   sortkey: gpt oss swallow rl v0.2
   type:
   - agent
@@ -2167,14 +2167,14 @@
       roleplay: 0.735
       stem: 0.691
       writing: 0.674
-- id: tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2_[high]
+- id: tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2_[medium]
   model_id: tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2
-  name: GPT-OSS-Swallow-20B-SFT-v0.2.1 [high]
+  name: GPT-OSS-Swallow-20B-SFT-v0.2.1 [medium]
   date: '2026-12-18'
   params: 22
   active_params: 3.6
   family: gpt-oss
-  reasoning: high
+  reasoning: medium
   sortkey: gpt oss swallow sft v0.2.1
   type:
   - agent

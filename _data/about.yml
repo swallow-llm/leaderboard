@@ -12,10 +12,8 @@ changelog:
   changes:
     - date: 2026-12-24
       text:
-        - ja: エージェントモデルの評価フレームワークとして <a href="https://github.com/swallow-llm/swallow-inspect">swallow-inspect</a> を開発し、エージェントモデルの評価を開始しました。エージェントモデルの評価は、従来の事後学習済みモデルの評価とは異なるフレームワークで実施されます。
-          en: We developed the <a href="https://github.com/swallow-llm/swallow-inspect">swallow-inspect</a>, an evaluation framework for agent models and started evaluating them. The evaluation of agent models is conducted using a different framework from that of post-trained models.
-        - ja: 事後学習向けモデルの評価フレームワークを <a href="https://github.com/swallow-llm/swallow-evaluation-instruct/releases/tag/v202611">swallow-evaluation-instruct v202611</a> にアップデートしました。
-          en: We upgraded the evaluation framework for post-trained modelsto <a href="https://github.com/swallow-llm/swallow-evaluation-instruct/releases/tag/v202611">swallow-evaluation-instruct v202611</a>.
+        - ja: エージェントモデルの評価ベンチマーク集として <a href="https://github.com/swallow-llm/swallow-inspect">Inspect Swallow</a> を開発し、エージェントモデルの評価を開始しました。エージェントモデルの評価は、従来の事後学習済みモデルの評価とは異なるフレームワークで実施されます。
+          en: We developed the <a href="https://github.com/swallow-llm/swallow-inspect">Inspect Swallow</a>, an evaluation benchmark set for agent models and started evaluating them. The evaluation of agent models is conducted using a different framework from that of post-trained models.
         - ja: DiffusionGemma 26B-A4B IT, Gemma 4 12B IT, GPT-OSS-Swallow-20B-RL-v0.2, GPT-OSS-Swallow-20B-SFT-v0.2, llm-jp-4-33b-thinking, llm-jp-4.1-32b-a3b-thinking, llm-jp-4.1-8b-thinking, llm-jp-4.1-33b-thinking, Muse Glimmer 30B, NVIDIA-Nemotron-3.5-Lightning-30B-A3B, Qwen3.8-27Bの事後学習済みモデルの評価結果を掲載しました。
           en: We added evaluation results for post-trained models, including DiffusionGemma 26B-A4B IT, Gemma 4 12B IT, GPT-OSS-Swallow-20B-RL-v0.2, GPT-OSS-Swallow-20B-SFT-v0.2, llm-jp-4-33b-thinking, llm-jp-4.1-32b-a3b-thinking, llm-jp-4.1-8b-thinking, llm-jp-4.1-33b-thinking, Muse Glimmer 30B, NVIDIA-Nemotron-3.5-Lightning-30B-A3B, and Qwen3.8-27B.
     - date: 2026-05-08
@@ -352,7 +350,7 @@ inspect_swallow:
     * メッセージ数上限：50件
     * 評価尺度：F値
 
-    ## 評価尺度について
+    #### 評価尺度について
 
     SimpleQA では，モデルは「わからない」と答えてもよいことになっています．そこで回答を正解，不正解，未回答の3つに分類し，全設問に対する正解率 p と，回答した設問に対する正解率 r の調和平均 2pr/(p+r) をF値とします [Wei et al. (2024)](https://arxiv.org/abs/2411.04368)．
 
