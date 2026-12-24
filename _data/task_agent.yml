@@ -58,14 +58,14 @@ ja_agent:
           en: Yano et al.
         year: 2026
     - name: SimpleQAja
-      field: inspect_swallow/japanese_simpleqa/default/f-score
+      field: inspect_swallow/japanese_simpleqa/with-search/f-score
       title:
-        ja: 日本語SimpleQA
-        en: Japanese SimpleQA
-      short: SimpleQA (Ja)
+        ja: 日本語SimpleQA (検索あり)
+        en: Japanese SimpleQA (with Search)
+      short: SimpleQA (Ja, search)
       description:
-        ja: 事実に基づく日本語質問応答
-        en: Fact-based Japanese question answering
+        ja: 検索に基づく日本語質問応答
+        en: Search-based Japanese question answering
       category:
         ja: 日本語質問応答
         en: Japanese Question Answering

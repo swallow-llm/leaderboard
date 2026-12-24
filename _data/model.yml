@@ -58,10 +58,10 @@
 - id: anthropic/claude-opus-4.5
   model_id: anthropic/claude-opus-4.5
   name: Claude Opus 4.5
-  date: ''
+  date: '2025-11-24'
   params: 0
   active_params: 0
-  family: ''
+  family: Claude 4.5
   reasoning: high
   sortkey: claude opus 4.5
   type:
@@ -69,11 +69,11 @@
   url: https://huggingface.co/anthropic/claude-opus-4.5
   results:
     ja_agent:
-      avg: 0.651
+      avg: 0.857
       J-tau: 0.765
-      SimpleQAja: 0.537
+      SimpleQAja: 0.949
     en_agent:
-      avg: 0.621
+      avg: 0.7
       SimpleQA: 0.485
       BFCLv3: 0.788
       τ^2-Bench: 0.874
@@ -82,10 +82,10 @@
 - id: anthropic/claude-opus-5
   model_id: anthropic/claude-opus-5
   name: Claude Opus 5
-  date: ''
+  date: '2026-07-24'
   params: 0
   active_params: 0
-  family: ''
+  family: Claude 5
   reasoning: high
   sortkey: claude opus 5
   type:
@@ -93,11 +93,11 @@
   url: https://huggingface.co/anthropic/claude-opus-5
   results:
     ja_agent:
-      avg: 0.727
+      avg: 0.914
       J-tau: 0.869
-      SimpleQAja: 0.586
+      SimpleQAja: 0.96
     en_agent:
-      avg: 0.76
+      avg: 0.854
       SimpleQA: 0.614
       BFCLv3: 0.774
       τ^2-Bench: 0.912
@@ -159,10 +159,10 @@
 - id: deepseek-ai/DeepSeek-V4-Pro-0813
   model_id: deepseek-ai/DeepSeek-V4-Pro-0813
   name: DeepSeek-V4-Pro-0813
-  date: ''
-  params: 0
-  active_params: 0
-  family: ''
+  date: '2026-08-13'
+  params: 1600
+  active_params: 49
+  family: DeepSeek-V4
   reasoning: high
   sortkey: deepseek v4 pro 0813
   type:
@@ -170,11 +170,11 @@
   url: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813
   results:
     ja_agent:
-      avg: 0.712
+      avg: 0.909
       J-tau: 0.874
-      SimpleQAja: 0.55
+      SimpleQAja: 0.944
     en_agent:
-      avg: 0.721
+      avg: 0.818
       SimpleQA: 0.525
       BFCLv3: 0.724
       τ^2-Bench: 0.916
@@ -1069,57 +1069,9 @@
       roleplay: 0.78
       stem: 0.726
       writing: 0.745
-- id: google/gemma-4-12B-it
-  model_id: google/gemma-4-12B-it
-  name: Gemma 4 12B IT
-  date: ''
-  params: 0
-  active_params: 0
-  family: ''
-  reasoning: 'on'
-  sortkey: gemma 4
-  type:
-  - agent
-  url: https://huggingface.co/google/gemma-4-12B-it
-  results:
-    ja_agent:
-      avg: 0.361
-      J-tau: 0.651
-      SimpleQAja: 0.071
-    en_agent:
-      avg: 0
-      SimpleQA: 0.058
-      BFCLv3: 0.731
-      τ^2-Bench: 0.624
-      SWE-Bench Pro: 0.178
-      BrowseComp: 0
-- id: google/gemma-4-31B-it_[on]
-  model_id: google/gemma-4-31B-it
-  name: Gemma 4 31B IT [on]
-  date: ''
-  params: 0
-  active_params: 0
-  family: ''
-  reasoning: 'on'
-  sortkey: gemma 4
-  type:
-  - agent
-  url: https://huggingface.co/google/gemma-4-31B-it
-  results:
-    ja_agent:
-      avg: 0.464
-      J-tau: 0.761
-      SimpleQAja: 0.167
-    en_agent:
-      avg: 0.471
-      SimpleQA: 0.099
-      BFCLv3: 0.772
-      τ^2-Bench: 0.657
-      SWE-Bench Pro: 0.393
-      BrowseComp: 0.457
-- id: google/gemma-4-12b-it
+- id: google/gemma-4-12b-it_[on]
   model_id: google/gemma-4-12b-it
-  name: Gemma 4 12B IT
+  name: Gemma 4 12B IT [on]
   date: '2026-06-03'
   params: 12
   active_params: 12
@@ -1170,6 +1122,30 @@
       roleplay: 0.816
       stem: 0.735
       writing: 0.752
+- id: google/gemma-4-12b-it_[on]
+  model_id: google/gemma-4-12b-it
+  name: Gemma 4 12B IT [on]
+  date: '2026-06-03'
+  params: 12
+  active_params: 12
+  family: Gemma 4
+  reasoning: 'on'
+  sortkey: gemma 4
+  type:
+  - agent
+  url: https://huggingface.co/google/gemma-4-12b-it
+  results:
+    ja_agent:
+      avg: 0.786
+      J-tau: 0.651
+      SimpleQAja: 0.92
+    en_agent:
+      avg: 0
+      SimpleQA: 0.058
+      BFCLv3: 0.731
+      τ^2-Bench: 0.624
+      SWE-Bench Pro: 0.178
+      BrowseComp: 0
 - id: google/gemma-4-31B-it_[on]
   model_id: google/gemma-4-31B-it
   name: Gemma 4 31B IT [on]
@@ -1223,6 +1199,30 @@
       roleplay: 0.813
       stem: 0.806
       writing: 0.775
+- id: google/gemma-4-31B-it_[on]
+  model_id: google/gemma-4-31B-it
+  name: Gemma 4 31B IT [on]
+  date: '2026-04-02'
+  params: 33
+  active_params: 33
+  family: Gemma 4
+  reasoning: 'on'
+  sortkey: gemma 4
+  type:
+  - agent
+  url: https://huggingface.co/google/gemma-4-31B-it
+  results:
+    ja_agent:
+      avg: 0.849
+      J-tau: 0.761
+      SimpleQAja: 0.936
+    en_agent:
+      avg: 0.649
+      SimpleQA: 0.099
+      BFCLv3: 0.772
+      τ^2-Bench: 0.657
+      SWE-Bench Pro: 0.393
+      BrowseComp: 0.457
 - id: google/gemma-4-26B-A4B-it
   model_id: google/gemma-4-26B-A4B-it
   name: Gemma 4 26B-A4B IT
@@ -1597,10 +1597,10 @@
 - id: openai/gpt-5.2-2025-12-11
   model_id: openai/gpt-5.2-2025-12-11
   name: GPT-5.2
-  date: ''
+  date: '2025-12-11'
   params: 0
   active_params: 0
-  family: ''
+  family: GPT-5.2
   reasoning: high
   sortkey: gpt 5.2
   type:
@@ -1608,11 +1608,11 @@
   url: https://huggingface.co/openai/gpt-5.2-2025-12-11
   results:
     ja_agent:
-      avg: 0.645
+      avg: 0.886
       J-tau: 0.836
-      SimpleQAja: 0.455
+      SimpleQAja: 0.937
     en_agent:
-      avg: 0.631
+      avg: 0.74
       SimpleQA: 0.368
       BFCLv3: 0.673
       τ^2-Bench: 0.86
@@ -1674,10 +1674,10 @@
 - id: openai/gpt-6.1-sol
   model_id: openai/gpt-6.1-sol
   name: GPT-6.1 Sol
-  date: ''
+  date: '2026-09-29'
   params: 0
   active_params: 0
-  family: ''
+  family: GPT-6.1
   reasoning: high
   sortkey: gpt 6.1 sol
   type:
@@ -1685,64 +1685,16 @@
   url: https://huggingface.co/openai/gpt-6.1-sol
   results:
     ja_agent:
-      avg: 0.762
+      avg: 0.891
       J-tau: 0.815
-      SimpleQAja: 0.71
+      SimpleQAja: 0.967
     en_agent:
-      avg: 0.759
+      avg: 0.802
       SimpleQA: 0.758
       BFCLv3: 0.71
       τ^2-Bench: 0.836
       SWE-Bench Pro: 0.596
       BrowseComp: 0.883
-- id: openai/gpt-oss-20b_[high]
-  model_id: openai/gpt-oss-20b
-  name: gpt-oss-20b [high]
-  date: ''
-  params: 0
-  active_params: 0
-  family: ''
-  reasoning: high
-  sortkey: gpt oss
-  type:
-  - agent
-  url: https://huggingface.co/openai/gpt-oss-20b
-  results:
-    ja_agent:
-      avg: 0.303
-      J-tau: 0.528
-      SimpleQAja: 0.077
-    en_agent:
-      avg: 0.306
-      SimpleQA: 0.061
-      BFCLv3: 0.548
-      τ^2-Bench: 0.595
-      SWE-Bench Pro: 0.099
-      BrowseComp: 0.24
-- id: openai/gpt-oss-120b_[high]
-  model_id: openai/gpt-oss-120b
-  name: gpt-oss-120b [high]
-  date: ''
-  params: 0
-  active_params: 0
-  family: ''
-  reasoning: high
-  sortkey: gpt oss
-  type:
-  - agent
-  url: https://huggingface.co/openai/gpt-oss-120b
-  results:
-    ja_agent:
-      avg: 0.432
-      J-tau: 0.685
-      SimpleQAja: 0.18
-    en_agent:
-      avg: 0.442
-      SimpleQA: 0.129
-      BFCLv3: 0.605
-      τ^2-Bench: 0.826
-      SWE-Bench Pro: 0.367
-      BrowseComp: 0.313
 - id: openai/gpt-oss-20b_[medium]
   model_id: openai/gpt-oss-20b
   name: gpt-oss-20b [medium]
@@ -1796,6 +1748,30 @@
       roleplay: 0.738
       stem: 0.717
       writing: 0.735
+- id: openai/gpt-oss-20b_[high]
+  model_id: openai/gpt-oss-20b
+  name: gpt-oss-20b [high]
+  date: '2025-08-05'
+  params: 22
+  active_params: 3.6
+  family: gpt-oss
+  reasoning: high
+  sortkey: gpt oss
+  type:
+  - agent
+  url: https://huggingface.co/openai/gpt-oss-20b
+  results:
+    ja_agent:
+      avg: 0.712
+      J-tau: 0.528
+      SimpleQAja: 0.897
+    en_agent:
+      avg: 0.479
+      SimpleQA: 0.061
+      BFCLv3: 0.548
+      τ^2-Bench: 0.595
+      SWE-Bench Pro: 0.099
+      BrowseComp: 0.24
 - id: openai/gpt-oss-120b_[medium]
   model_id: openai/gpt-oss-120b
   name: gpt-oss-120b [medium]
@@ -1849,6 +1825,30 @@
       roleplay: 0.777
       stem: 0.72
       writing: 0.784
+- id: openai/gpt-oss-120b_[high]
+  model_id: openai/gpt-oss-120b
+  name: gpt-oss-120b [high]
+  date: '2025-08-05'
+  params: 120
+  active_params: 5.1
+  family: gpt-oss
+  reasoning: high
+  sortkey: gpt oss
+  type:
+  - agent
+  url: https://huggingface.co/openai/gpt-oss-120b
+  results:
+    ja_agent:
+      avg: 0.811
+      J-tau: 0.685
+      SimpleQAja: 0.936
+    en_agent:
+      avg: 0.617
+      SimpleQA: 0.129
+      BFCLv3: 0.605
+      τ^2-Bench: 0.826
+      SWE-Bench Pro: 0.367
+      BrowseComp: 0.313
 - id: tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1
   model_id: tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1
   name: GPT-OSS-Swallow-20B-RL-v0.1
@@ -1955,30 +1955,6 @@
       roleplay: 0.766
       stem: 0.754
       writing: 0.763
-- id: tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2_[high]
-  model_id: tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2
-  name: GPT-OSS-Swallow-20B-RL-v0.2 [high]
-  date: ''
-  params: 0
-  active_params: 0
-  family: ''
-  reasoning: high
-  sortkey: gpt oss swallow rl v0.2
-  type:
-  - agent
-  url: https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2
-  results:
-    ja_agent:
-      avg: 0.349
-      J-tau: 0.599
-      SimpleQAja: 0.099
-    en_agent:
-      avg: 0.367
-      SimpleQA: 0.079
-      BFCLv3: 0.563
-      τ^2-Bench: 0.665
-      SWE-Bench Pro: 0.311
-      BrowseComp: 0.27
 - id: tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2_[on]
   model_id: tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2
   name: GPT-OSS-Swallow-20B-RL-v0.2 [on]
@@ -2032,6 +2008,30 @@
       roleplay: 0.71
       stem: 0.74
       writing: 0.656
+- id: tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2_[high]
+  model_id: tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2
+  name: GPT-OSS-Swallow-20B-RL-v0.2 [high]
+  date: '2026-12-18'
+  params: 22
+  active_params: 3.6
+  family: gpt-oss
+  reasoning: high
+  sortkey: gpt oss swallow rl v0.2
+  type:
+  - agent
+  url: https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2
+  results:
+    ja_agent:
+      avg: 0.771
+      J-tau: 0.599
+      SimpleQAja: 0.942
+    en_agent:
+      avg: 0.555
+      SimpleQA: 0.079
+      BFCLv3: 0.563
+      τ^2-Bench: 0.665
+      SWE-Bench Pro: 0.311
+      BrowseComp: 0.27
 - id: tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.1
   model_id: tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.1
   name: GPT-OSS-Swallow-20B-SFT-v0.1
@@ -2138,30 +2138,6 @@
       roleplay: 0.769
       stem: 0.698
       writing: 0.756
-- id: tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2_[high]
-  model_id: tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2
-  name: GPT-OSS-Swallow-20B-SFT-v0.2.1 [high]
-  date: ''
-  params: 0
-  active_params: 0
-  family: ''
-  reasoning: high
-  sortkey: gpt oss swallow sft v0.2.1
-  type:
-  - agent
-  url: https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2
-  results:
-    ja_agent:
-      avg: 0.265
-      J-tau: 0.468
-      SimpleQAja: 0.062
-    en_agent:
-      avg: 0.314
-      SimpleQA: 0.06
-      BFCLv3: 0.575
-      τ^2-Bench: 0.555
-      SWE-Bench Pro: 0.267
-      BrowseComp: 0.257
 - id: tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2_[on]
   model_id: tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2
   name: GPT-OSS-Swallow-20B-SFT-v0.2.1 [on]
@@ -2215,13 +2191,37 @@
       roleplay: 0.735
       stem: 0.691
       writing: 0.674
+- id: tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2_[high]
+  model_id: tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2
+  name: GPT-OSS-Swallow-20B-SFT-v0.2.1 [high]
+  date: '2026-12-18'
+  params: 22
+  active_params: 3.6
+  family: gpt-oss
+  reasoning: high
+  sortkey: gpt oss swallow sft v0.2.1
+  type:
+  - agent
+  url: https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2
+  results:
+    ja_agent:
+      avg: 0.679
+      J-tau: 0.468
+      SimpleQAja: 0.89
+    en_agent:
+      avg: 0.525
+      SimpleQA: 0.06
+      BFCLv3: 0.575
+      τ^2-Bench: 0.555
+      SWE-Bench Pro: 0.267
+      BrowseComp: 0.257
 - id: thinkingmachines/Inkling-Small
   model_id: thinkingmachines/Inkling-Small
   name: Inkling-Small
-  date: ''
-  params: 0
-  active_params: 0
-  family: ''
+  date: '2026-07-30'
+  params: 276
+  active_params: 12
+  family: Inkling
   reasoning: high
   sortkey: inkling small
   type:
@@ -2229,11 +2229,11 @@
   url: https://huggingface.co/thinkingmachines/Inkling-Small
   results:
     ja_agent:
-      avg: 0.546
+      avg: 0.877
       J-tau: 0.799
-      SimpleQAja: 0.292
+      SimpleQAja: 0.955
     en_agent:
-      avg: 0.538
+      avg: 0.688
       SimpleQA: 0.214
       BFCLv3: 0.71
       τ^2-Bench: 0.787
@@ -2242,10 +2242,10 @@
 - id: moonshotai/Kimi-K3
   model_id: moonshotai/Kimi-K3
   name: Kimi K3
-  date: ''
-  params: 0
-  active_params: 0
-  family: ''
+  date: '2026-07-16'
+  params: 2800
+  active_params: 104
+  family: Kimi K3
   reasoning: high
   sortkey: kimi k3
   type:
@@ -2253,11 +2253,11 @@
   url: https://huggingface.co/moonshotai/Kimi-K3
   results:
     ja_agent:
-      avg: 0.687
+      avg: 0.909
       J-tau: 0.861
-      SimpleQAja: 0.513
+      SimpleQAja: 0.958
     en_agent:
-      avg: 0.708
+      avg: 0.811
       SimpleQA: 0.523
       BFCLv3: 0.722
       τ^2-Bench: 0.874
@@ -3412,30 +3412,6 @@
       roleplay: 0.765
       stem: 0.74
       writing: 0.778
-- id: meta-models/Muse-Glimmer-30B_[high]
-  model_id: meta-models/Muse-Glimmer-30B
-  name: Muse Glimmer 30B [high]
-  date: ''
-  params: 0
-  active_params: 0
-  family: ''
-  reasoning: high
-  sortkey: muse glimmer
-  type:
-  - agent
-  url: https://huggingface.co/meta-models/Muse-Glimmer-30B
-  results:
-    ja_agent:
-      avg: 0.54
-      J-tau: 0.831
-      SimpleQAja: 0.25
-    en_agent:
-      avg: 0.517
-      SimpleQA: 0.156
-      BFCLv3: 0.577
-      τ^2-Bench: 0.787
-      SWE-Bench Pro: 0.488
-      BrowseComp: 0.503
 - id: meta-models/Muse-Glimmer-30B_[medium]
   model_id: meta-models/Muse-Glimmer-30B
   name: Muse Glimmer 30B [medium]
@@ -3489,30 +3465,30 @@
       roleplay: 0.796
       stem: 0.828
       writing: 0.767
-- id: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16_[on]
-  model_id: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
-  name: NVIDIA-Nemotron-3-Super-120B-A12B [on]
-  date: ''
-  params: 0
-  active_params: 0
-  family: ''
-  reasoning: 'on'
-  sortkey: nvidia nemotron 3 super a
+- id: meta-models/Muse-Glimmer-30B_[high]
+  model_id: meta-models/Muse-Glimmer-30B
+  name: Muse Glimmer 30B [high]
+  date: '2026-08-10'
+  params: 30
+  active_params: 30
+  family: Muse Glimmer
+  reasoning: high
+  sortkey: muse glimmer
   type:
   - agent
-  url: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
+  url: https://huggingface.co/meta-models/Muse-Glimmer-30B
   results:
     ja_agent:
-      avg: 0.47
-      J-tau: 0.679
-      SimpleQAja: 0.261
+      avg: 0.897
+      J-tau: 0.831
+      SimpleQAja: 0.963
     en_agent:
-      avg: 0.445
-      SimpleQA: 0.15
-      BFCLv3: 0.586
-      τ^2-Bench: 0.742
-      SWE-Bench Pro: 0.353
-      BrowseComp: 0.318
+      avg: 0.669
+      SimpleQA: 0.156
+      BFCLv3: 0.577
+      τ^2-Bench: 0.787
+      SWE-Bench Pro: 0.488
+      BrowseComp: 0.503
 - id: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16_[on]
   model_id: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
   name: NVIDIA-Nemotron-3-Super-120B-A12B [on]
@@ -3566,54 +3542,54 @@
       roleplay: 0.783
       stem: 0.745
       writing: 0.764
-- id: nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16
-  model_id: nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16
+- id: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16_[on]
+  model_id: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
+  name: NVIDIA-Nemotron-3-Super-120B-A12B [on]
+  date: '2026-03-12'
+  params: 120
+  active_params: 12
+  family: Nemotron 3
+  reasoning: 'on'
+  sortkey: nvidia nemotron 3 super a
+  type:
+  - agent
+  url: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
+  results:
+    ja_agent:
+      avg: 0.783
+      J-tau: 0.679
+      SimpleQAja: 0.888
+    en_agent:
+      avg: 0.595
+      SimpleQA: 0.15
+      BFCLv3: 0.586
+      τ^2-Bench: 0.742
+      SWE-Bench Pro: 0.353
+      BrowseComp: 0.318
+- id: nvidia/Nemotron-3-Ultra-550B-A55B
+  model_id: nvidia/Nemotron-3-Ultra-550B-A55B
   name: NVIDIA-Nemotron-3-Ultra-550B-A55B
-  date: ''
-  params: 0
-  active_params: 0
-  family: ''
+  date: '2026-06-04'
+  params: 550
+  active_params: 55
+  family: Nemotron 3
   reasoning: 'on'
   sortkey: nvidia nemotron 3 ultra a
   type:
   - agent
-  url: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16
+  url: https://huggingface.co/nvidia/Nemotron-3-Ultra-550B-A55B
   results:
     ja_agent:
-      avg: 0.578
+      avg: 0.85
       J-tau: 0.766
-      SimpleQAja: 0.39
+      SimpleQAja: 0.933
     en_agent:
-      avg: 0.577
+      avg: 0.699
       SimpleQA: 0.366
       BFCLv3: 0.639
       τ^2-Bench: 0.852
       SWE-Bench Pro: 0.475
       BrowseComp: 0.548
-- id: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
-  model_id: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
-  name: NVIDIA-Nemotron-3.5-Lightning-30B-A3B
-  date: ''
-  params: 0
-  active_params: 0
-  family: ''
-  reasoning: 'on'
-  sortkey: nvidia nemotron 3.5 lightning a
-  type:
-  - agent
-  url: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
-  results:
-    ja_agent:
-      avg: 0.374
-      J-tau: 0.593
-      SimpleQAja: 0.155
-    en_agent:
-      avg: 0.404
-      SimpleQA: 0.14
-      BFCLv3: 0.708
-      τ^2-Bench: 0.692
-      SWE-Bench Pro: 0.314
-      BrowseComp: 0.26
 - id: nvidia/NVIDIA-Nemotron-3.5-Nano-30B-A3B-BF16
   model_id: nvidia/NVIDIA-Nemotron-3.5-Nano-30B-A3B-BF16
   name: NVIDIA-Nemotron-3.5-Lightning-30B-A3B
@@ -3667,6 +3643,30 @@
       roleplay: 0.763
       stem: 0.768
       writing: 0.736
+- id: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+  model_id: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+  name: NVIDIA-Nemotron-3.5-Lightning-30B-A3B
+  date: '2026-08-12'
+  params: 30
+  active_params: 3
+  family: Nemotron 3.5
+  reasoning: 'on'
+  sortkey: nvidia nemotron 3.5 lightning a
+  type:
+  - agent
+  url: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+  results:
+    ja_agent:
+      avg: 0.738
+      J-tau: 0.593
+      SimpleQAja: 0.883
+    en_agent:
+      avg: 0.588
+      SimpleQA: 0.14
+      BFCLv3: 0.708
+      τ^2-Bench: 0.692
+      SWE-Bench Pro: 0.314
+      BrowseComp: 0.26
 - id: nvidia/NVIDIA-Nemotron-Nano-9B-v2-Japanese
   model_id: nvidia/NVIDIA-Nemotron-Nano-9B-v2-Japanese
   name: NVIDIA-Nemotron-Nano-9B-v2-Japanese
@@ -4376,30 +4376,6 @@
       MATH: 0.626
       BBH: 0.847
       HumanEval: 0.554
-- id: Qwen/Qwen3-32B_[on]
-  model_id: Qwen/Qwen3-32B
-  name: Qwen3-32B [on]
-  date: ''
-  params: 0
-  active_params: 0
-  family: ''
-  reasoning: 'on'
-  sortkey: qwen3
-  type:
-  - agent
-  url: https://huggingface.co/Qwen/Qwen3-32B
-  results:
-    ja_agent:
-      avg: 0.256
-      J-tau: 0.425
-      SimpleQAja: 0.087
-    en_agent:
-      avg: 0.266
-      SimpleQA: 0.069
-      BFCLv3: 0.736
-      τ^2-Bench: 0.44
-      SWE-Bench Pro: 0.053
-      BrowseComp: 0.06
 - id: Qwen/Qwen3-0.6B
   model_id: Qwen/Qwen3-0.6B
   name: Qwen3-0.6B
@@ -4903,6 +4879,30 @@
       roleplay: 0.755
       stem: 0.714
       writing: 0.73
+- id: Qwen/Qwen3-32B_[on]
+  model_id: Qwen/Qwen3-32B
+  name: Qwen3-32B [on]
+  date: '2025-04-29'
+  params: 33
+  active_params: 33
+  family: Qwen3
+  reasoning: 'on'
+  sortkey: qwen3
+  type:
+  - agent
+  url: https://huggingface.co/Qwen/Qwen3-32B
+  results:
+    ja_agent:
+      avg: 0.498
+      J-tau: 0.425
+      SimpleQAja: 0.57
+    en_agent:
+      avg: 0.436
+      SimpleQA: 0.069
+      BFCLv3: 0.736
+      τ^2-Bench: 0.44
+      SWE-Bench Pro: 0.053
+      BrowseComp: 0.06
 - id: Qwen/Qwen3-30B-A3B-Base
   model_id: Qwen/Qwen3-30B-A3B-Base
   name: Qwen3-30B-A3B-Base
@@ -5682,30 +5682,6 @@
       roleplay: 0.732
       stem: 0.688
       writing: 0.743
-- id: Qwen/Qwen3.5-27B_[on]
-  model_id: Qwen/Qwen3.5-27B
-  name: Qwen3.5-27B [on]
-  date: ''
-  params: 0
-  active_params: 0
-  family: ''
-  reasoning: 'on'
-  sortkey: qwen3.5
-  type:
-  - agent
-  url: https://huggingface.co/Qwen/Qwen3.5-27B
-  results:
-    ja_agent:
-      avg: 0.492
-      J-tau: 0.796
-      SimpleQAja: 0.188
-    en_agent:
-      avg: 0.529
-      SimpleQA: 0.16
-      BFCLv3: 0.79
-      τ^2-Bench: 0.897
-      SWE-Bench Pro: 0.457
-      BrowseComp: 0.452
 - id: Qwen/Qwen3.5-0.8B
   model_id: Qwen/Qwen3.5-0.8B
   name: Qwen3.5-0.8B
@@ -5971,30 +5947,30 @@
       roleplay: 0.795
       stem: 0.791
       writing: 0.76
-- id: Qwen/Qwen3.5-397B-A17B
-  model_id: Qwen/Qwen3.5-397B-A17B
-  name: Qwen3.5-397B-A17B
-  date: ''
-  params: 0
-  active_params: 0
-  family: ''
+- id: Qwen/Qwen3.5-27B_[on]
+  model_id: Qwen/Qwen3.5-27B
+  name: Qwen3.5-27B [on]
+  date: '2026-02-16'
+  params: 28
+  active_params: 28
+  family: Qwen3.5
   reasoning: 'on'
-  sortkey: qwen3.5 a
+  sortkey: qwen3.5
   type:
   - agent
-  url: https://huggingface.co/Qwen/Qwen3.5-397B-A17B
+  url: https://huggingface.co/Qwen/Qwen3.5-27B
   results:
     ja_agent:
-      avg: 0.591
-      J-tau: 0.826
-      SimpleQAja: 0.356
+      avg: 0.868
+      J-tau: 0.796
+      SimpleQAja: 0.94
     en_agent:
-      avg: 0.596
-      SimpleQA: 0.386
-      BFCLv3: 0.795
-      τ^2-Bench: 0.876
-      SWE-Bench Pro: 0.475
-      BrowseComp: 0.463
+      avg: 0.713
+      SimpleQA: 0.16
+      BFCLv3: 0.79
+      τ^2-Bench: 0.897
+      SWE-Bench Pro: 0.457
+      BrowseComp: 0.452
 - id: Qwen/Qwen3.5-35B-A3B
   model_id: Qwen/Qwen3.5-35B-A3B
   name: Qwen3.5-35B-A3B
@@ -6101,30 +6077,30 @@
       roleplay: 0.807
       stem: 0.808
       writing: 0.765
-- id: Qwen/Qwen3.8-27B_[medium]
-  model_id: Qwen/Qwen3.8-27B
-  name: Qwen3.8-27B [medium]
-  date: ''
-  params: 0
-  active_params: 0
-  family: ''
-  reasoning: medium
-  sortkey: qwen3.8
+- id: Qwen/Qwen3.5-397B-A17B
+  model_id: Qwen/Qwen3.5-397B-A17B
+  name: Qwen3.5-397B-A17B
+  date: '2026-02-16'
+  params: 397
+  active_params: 17
+  family: Qwen3.5
+  reasoning: 'on'
+  sortkey: qwen3.5 a
   type:
   - agent
-  url: https://huggingface.co/Qwen/Qwen3.8-27B
+  url: https://huggingface.co/Qwen/Qwen3.5-397B-A17B
   results:
     ja_agent:
-      avg: 0.466
-      J-tau: 0.821
-      SimpleQAja: 0.111
+      avg: 0.884
+      J-tau: 0.826
+      SimpleQAja: 0.943
     en_agent:
-      avg: 0.522
-      SimpleQA: 0.083
-      BFCLv3: 0.75
-      τ^2-Bench: 0.874
-      SWE-Bench Pro: 0.584
-      BrowseComp: 0.487
+      avg: 0.718
+      SimpleQA: 0.386
+      BFCLv3: 0.795
+      τ^2-Bench: 0.876
+      SWE-Bench Pro: 0.475
+      BrowseComp: 0.463
 - id: Qwen/Qwen3.8-27B_[on]
   model_id: Qwen/Qwen3.8-27B
   name: Qwen3.8-27B [on]
@@ -6178,13 +6154,37 @@
       roleplay: 0.808
       stem: 0.801
       writing: 0.768
+- id: Qwen/Qwen3.8-27B_[medium]
+  model_id: Qwen/Qwen3.8-27B
+  name: Qwen3.8-27B [medium]
+  date: '2026-08-14'
+  params: 28
+  active_params: 28
+  family: Qwen3.8
+  reasoning: medium
+  sortkey: qwen3.8
+  type:
+  - agent
+  url: https://huggingface.co/Qwen/Qwen3.8-27B
+  results:
+    ja_agent:
+      avg: 0.88
+      J-tau: 0.821
+      SimpleQAja: 0.94
+    en_agent:
+      avg: 0.733
+      SimpleQA: 0.083
+      BFCLv3: 0.75
+      τ^2-Bench: 0.874
+      SWE-Bench Pro: 0.584
+      BrowseComp: 0.487
 - id: Qwen/Qwen3.8-2.4T-A95B
   model_id: Qwen/Qwen3.8-2.4T-A95B
   name: Qwen3.8-2.4T-A95B
-  date: ''
-  params: 0
-  active_params: 0
-  family: ''
+  date: '2026-08-13'
+  params: 2400
+  active_params: 95
+  family: Qwen3.8
   reasoning: medium
   sortkey: qwen3.8 2.4t a
   type:
@@ -6192,11 +6192,11 @@
   url: https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B
   results:
     ja_agent:
-      avg: 0.648
+      avg: 0.885
       J-tau: 0.818
-      SimpleQAja: 0.478
+      SimpleQAja: 0.951
     en_agent:
-      avg: 0.664
+      avg: 0.783
       SimpleQA: 0.441
       BFCLv3: 0.758
       τ^2-Bench: 0.889
