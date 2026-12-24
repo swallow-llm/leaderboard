@@ -74,7 +74,7 @@
       SimpleQAja: 0.949
     en_agent:
       avg: 0.7
-      SimpleQA: 0.485
+      SimpleQA: 0.974
       BFCLv3: 0.788
       τ^2-Bench: 0.874
       SWE-Bench Pro: 0.535
@@ -98,7 +98,7 @@
       SimpleQAja: 0.96
     en_agent:
       avg: 0.854
-      SimpleQA: 0.614
+      SimpleQA: 0.984
       BFCLv3: 0.774
       τ^2-Bench: 0.912
       SWE-Bench Pro: 0.788
@@ -175,7 +175,7 @@
       SimpleQAja: 0.944
     en_agent:
       avg: 0.818
-      SimpleQA: 0.525
+      SimpleQA: 0.983
       BFCLv3: 0.724
       τ^2-Bench: 0.916
       SWE-Bench Pro: 0.616
@@ -1069,9 +1069,9 @@
       roleplay: 0.78
       stem: 0.726
       writing: 0.745
-- id: google/gemma-4-12b-it_[on]
+- id: google/gemma-4-12b-it
   model_id: google/gemma-4-12b-it
-  name: Gemma 4 12B IT [on]
+  name: Gemma 4 12B IT
   date: '2026-06-03'
   params: 12
   active_params: 12
@@ -1122,30 +1122,6 @@
       roleplay: 0.816
       stem: 0.735
       writing: 0.752
-- id: google/gemma-4-12b-it_[on]
-  model_id: google/gemma-4-12b-it
-  name: Gemma 4 12B IT [on]
-  date: '2026-06-03'
-  params: 12
-  active_params: 12
-  family: Gemma 4
-  reasoning: 'on'
-  sortkey: gemma 4
-  type:
-  - agent
-  url: https://huggingface.co/google/gemma-4-12b-it
-  results:
-    ja_agent:
-      avg: 0.786
-      J-tau: 0.651
-      SimpleQAja: 0.92
-    en_agent:
-      avg: 0
-      SimpleQA: 0.058
-      BFCLv3: 0.731
-      τ^2-Bench: 0.624
-      SWE-Bench Pro: 0.178
-      BrowseComp: 0
 - id: google/gemma-4-31B-it_[on]
   model_id: google/gemma-4-31B-it
   name: Gemma 4 31B IT [on]
@@ -1218,7 +1194,7 @@
       SimpleQAja: 0.936
     en_agent:
       avg: 0.649
-      SimpleQA: 0.099
+      SimpleQA: 0.966
       BFCLv3: 0.772
       τ^2-Bench: 0.657
       SWE-Bench Pro: 0.393
@@ -1613,7 +1589,7 @@
       SimpleQAja: 0.937
     en_agent:
       avg: 0.74
-      SimpleQA: 0.368
+      SimpleQA: 0.957
       BFCLv3: 0.673
       τ^2-Bench: 0.86
       SWE-Bench Pro: 0.524
@@ -1690,7 +1666,7 @@
       SimpleQAja: 0.967
     en_agent:
       avg: 0.802
-      SimpleQA: 0.758
+      SimpleQA: 0.983
       BFCLv3: 0.71
       τ^2-Bench: 0.836
       SWE-Bench Pro: 0.596
@@ -1767,7 +1743,7 @@
       SimpleQAja: 0.897
     en_agent:
       avg: 0.479
-      SimpleQA: 0.061
+      SimpleQA: 0.915
       BFCLv3: 0.548
       τ^2-Bench: 0.595
       SWE-Bench Pro: 0.099
@@ -1844,7 +1820,7 @@
       SimpleQAja: 0.936
     en_agent:
       avg: 0.617
-      SimpleQA: 0.129
+      SimpleQA: 0.974
       BFCLv3: 0.605
       τ^2-Bench: 0.826
       SWE-Bench Pro: 0.367
@@ -2027,7 +2003,7 @@
       SimpleQAja: 0.942
     en_agent:
       avg: 0.555
-      SimpleQA: 0.079
+      SimpleQA: 0.967
       BFCLv3: 0.563
       τ^2-Bench: 0.665
       SWE-Bench Pro: 0.311
@@ -2210,7 +2186,7 @@
       SimpleQAja: 0.89
     en_agent:
       avg: 0.525
-      SimpleQA: 0.06
+      SimpleQA: 0.971
       BFCLv3: 0.575
       τ^2-Bench: 0.555
       SWE-Bench Pro: 0.267
@@ -2234,7 +2210,7 @@
       SimpleQAja: 0.955
     en_agent:
       avg: 0.688
-      SimpleQA: 0.214
+      SimpleQA: 0.982
       BFCLv3: 0.71
       τ^2-Bench: 0.787
       SWE-Bench Pro: 0.472
@@ -2258,7 +2234,7 @@
       SimpleQAja: 0.958
     en_agent:
       avg: 0.811
-      SimpleQA: 0.523
+      SimpleQA: 0.981
       BFCLv3: 0.722
       τ^2-Bench: 0.874
       SWE-Bench Pro: 0.668
@@ -3484,7 +3460,7 @@
       SimpleQAja: 0.963
     en_agent:
       avg: 0.669
-      SimpleQA: 0.156
+      SimpleQA: 0.988
       BFCLv3: 0.577
       τ^2-Bench: 0.787
       SWE-Bench Pro: 0.488
@@ -3561,7 +3537,7 @@
       SimpleQAja: 0.888
     en_agent:
       avg: 0.595
-      SimpleQA: 0.15
+      SimpleQA: 0.975
       BFCLv3: 0.586
       τ^2-Bench: 0.742
       SWE-Bench Pro: 0.353
@@ -3585,7 +3561,7 @@
       SimpleQAja: 0.933
     en_agent:
       avg: 0.699
-      SimpleQA: 0.366
+      SimpleQA: 0.98
       BFCLv3: 0.639
       τ^2-Bench: 0.852
       SWE-Bench Pro: 0.475
@@ -3662,7 +3638,7 @@
       SimpleQAja: 0.883
     en_agent:
       avg: 0.588
-      SimpleQA: 0.14
+      SimpleQA: 0.966
       BFCLv3: 0.708
       τ^2-Bench: 0.692
       SWE-Bench Pro: 0.314
@@ -4898,7 +4874,7 @@
       SimpleQAja: 0.57
     en_agent:
       avg: 0.436
-      SimpleQA: 0.069
+      SimpleQA: 0.892
       BFCLv3: 0.736
       τ^2-Bench: 0.44
       SWE-Bench Pro: 0.053
@@ -5966,7 +5942,7 @@
       SimpleQAja: 0.94
     en_agent:
       avg: 0.713
-      SimpleQA: 0.16
+      SimpleQA: 0.967
       BFCLv3: 0.79
       τ^2-Bench: 0.897
       SWE-Bench Pro: 0.457
@@ -6096,7 +6072,7 @@
       SimpleQAja: 0.943
     en_agent:
       avg: 0.718
-      SimpleQA: 0.386
+      SimpleQA: 0.982
       BFCLv3: 0.795
       τ^2-Bench: 0.876
       SWE-Bench Pro: 0.475
@@ -6173,7 +6149,7 @@
       SimpleQAja: 0.94
     en_agent:
       avg: 0.733
-      SimpleQA: 0.083
+      SimpleQA: 0.968
       BFCLv3: 0.75
       τ^2-Bench: 0.874
       SWE-Bench Pro: 0.584
@@ -6197,7 +6173,7 @@
       SimpleQAja: 0.951
     en_agent:
       avg: 0.783
-      SimpleQA: 0.441
+      SimpleQA: 0.985
       BFCLv3: 0.758
       τ^2-Bench: 0.889
       SWE-Bench Pro: 0.63

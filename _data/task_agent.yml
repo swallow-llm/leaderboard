@@ -114,17 +114,17 @@ en_agent:
         ja: 平均
         en: Average
     - name: SimpleQA
-      field: inspect_swallow/simpleqa_verified/default/f-score
+      field: inspect_swallow/simpleqa_verified/with-search/f-score
       title:
-        ja: SimpleQA (verified)
-        en: SimpleQA (verified)
+        ja: SimpleQA (verified, search)
+        en: SimpleQA (verified, search)
       short: SimpleQA
       description:
-        ja: 事実に基づく英語質問応答
-        en: Fact-based English question answering
+        ja: 検索に基づく英語質問応答
+        en: Search-based English question answering
       category:
-        ja: 事実に基づく質問応答
-        en: Fact-based question answering
+        ja: 検索に基づく質問応答
+        en: Search-based question answering
       metric:
         ja: ""
         en: ""

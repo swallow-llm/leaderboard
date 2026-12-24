@@ -93,7 +93,7 @@ excludes_reasoning = set([
 ])
 
 excludes_agent = set([
-    'vllm/google/gemma-4-12B-it',
+    'google/gemma-4-12b-it',
 ])
 
 renames = {
@@ -234,6 +234,17 @@ def read_data(fi, F, T, category, includes=None, excludes=None, excludes_reasoni
                 results[c][f] = func(row[i]) if i != -1 else func
             else:
                 inst[f] = func(row[i]) if i != -1 else func
+
+        # Skip models that are registered in the exclude list.
+        if excludes is not None and inst['model_id'] in excludes:
+            continue
+        # Skip reasoning models that are registered in the exclude list.
+        if excludes_reasoning is not None and (inst['model_id'], inst['reasoning']) in excludes_reasoning:
+            continue
+        # Skip models that are not registered in the include list.
+        if includes is not None and inst['model_id'] not in includes:
+            continue
+
         inst['id'] = inst['model_id']
         if 'type' not in inst:
             inst['type'] = [category]
@@ -244,16 +255,6 @@ def read_data(fi, F, T, category, includes=None, excludes=None, excludes_reasoni
         inst['results'] = results
         if inst['active_params'] == 0:
             inst['active_params'] = inst['params']
-
-        # Skip models that are registered in the exclude list.
-        if excludes is not None and inst['id'] in excludes:
-            continue
-        # Skip reasoning models that are registered in the exclude list.
-        if excludes_reasoning is not None and (inst['id'], inst['reasoning']) in excludes_reasoning:
-            continue
-        # Skip models that are not registered in the include list.
-        if includes is not None and inst['id'] not in includes:
-            continue
 
         data.append(inst)
 
